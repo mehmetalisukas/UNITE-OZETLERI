@@ -77,7 +77,7 @@ let ders="dkab", sinif=5;
 try{ const k=JSON.parse(localStorage.getItem("ozetSecim")||"{}"); if(k.ders) ders=k.ders; if(k.sinif) sinif=k.sinif; }catch(e){}
 
 function kart(etiket, baslik, dosya, tum){
-  const yol="pdf/"+dosya;
+  const yol=dosya;
   return `<div class="kart${tum?" tum":""}"><span class="etiket">${etiket}</span><h3>${baslik}</h3>
     <div class="butonlar"><a class="btn ac" href="${yol}" target="_blank" rel="noopener">Özeti Aç</a>
     <a class="btn indir" href="${yol}" download>İndir</a></div></div>`;
