@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ders Özetleri · Mehmet Ali SUKAS</title>
+<style>
+  :root{
+    --bg:#f4f1ea; --kart:#ffffff; --yazi:#1f2a33; --soluk:#5d6b76;
+    --ana:#1f6f5c; --ana2:#164f42; --vurgu:#c8963e; --cizgi:#e2ddd2;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--yazi);min-height:100vh;display:flex;flex-direction:column}
+  header{background:linear-gradient(135deg,var(--ana),var(--ana2));color:#fff;text-align:center;padding:28px 16px 22px}
+  header h1{font-size:clamp(24px,4vw,38px);letter-spacing:.5px}
+  header p{margin-top:6px;opacity:.9;font-size:clamp(14px,2vw,18px)}
+  .kapsayici{width:100%;max-width:1100px;margin:0 auto;padding:20px 16px 40px;flex:1}
+  .baslik-kucuk{text-align:center;color:var(--soluk);font-weight:600;margin:6px 0 10px;font-size:15px}
+  .sekmeler,.siniflar{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-bottom:18px}
+  .sekme,.sinif{border:2px solid var(--ana);background:#fff;color:var(--ana);font-size:17px;font-weight:700;
+    padding:12px 20px;border-radius:12px;cursor:pointer;min-width:150px;transition:.15s}
+  .sinif{min-width:110px;font-size:18px}
+  .sekme:hover,.sinif:hover{background:#e8f2ef}
+  .sekme.aktif,.sinif.aktif{background:var(--ana);color:#fff}
+  .bolum-baslik{text-align:center;font-size:22px;margin:8px 0 18px;color:var(--ana2)}
+  .izgara{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+  .kart{background:var(--kart);border:1px solid var(--cizgi);border-radius:14px;padding:18px;display:flex;flex-direction:column;
+    align-items:center;text-align:center;box-shadow:0 2px 6px rgba(0,0,0,.05)}
+  .kart.tum{border:2px solid var(--vurgu);background:#fffaf0}
+  .etiket{display:inline-block;background:var(--vurgu);color:#fff;font-weight:700;font-size:14px;padding:4px 12px;border-radius:20px;margin-bottom:10px}
+  .kart h3{font-size:19px;line-height:1.3;margin-bottom:14px;min-height:50px;display:flex;align-items:center;justify-content:center}
+  .butonlar{display:flex;gap:10px;justify-content:center;width:100%}
+  .btn{flex:1;text-decoration:none;font-weight:700;font-size:16px;padding:12px 10px;border-radius:10px;text-align:center}
+  .btn.ac{background:var(--ana);color:#fff}
+  .btn.ac:hover{background:var(--ana2)}
+  .btn.indir{background:#fff;color:var(--ana);border:2px solid var(--ana)}
+  .btn.indir:hover{background:#e8f2ef}
+  .bilgi{text-align:center;color:var(--soluk);font-size:15px;margin-top:22px;line-height:1.5}
+  footer{text-align:center;padding:16px;color:var(--soluk);font-size:14px;border-top:1px solid var(--cizgi);background:#fff}
+</style>
+</head>
+<body>
+<header>
+  <h1>Ders Özetleri</h1>
+  <p>Din Kültürü ve Ahlak Bilgisi · Peygamberimizin Hayatı · Temel Dini Bilgiler</p>
+</header>
+
+<div class="kapsayici">
+  <div class="baslik-kucuk">1. Ders seçin</div>
+  <div class="sekmeler" id="sekmeler"></div>
+  <div id="sinifAlani" style="display:none">
+    <div class="baslik-kucuk">2. Sınıf seçin</div>
+    <div class="siniflar" id="siniflar"></div>
+  </div>
+  <h2 class="bolum-baslik" id="bolumBaslik"></h2>
+  <div class="izgara" id="izgara"></div>
+  <p class="bilgi"><b>Özeti Aç</b> düğmesi özeti yeni sekmede açar. <b>İndir</b> düğmesi PDF dosyasını cihaza kaydeder.</p>
+</div>
+
+<footer>Hazırlayan: Mehmet Ali SUKAS · Din Kültürü ve Ahlak Bilgisi Öğretmeni · 2026</footer>
+
+<script>
+const DKAB = {
+  4:["Günlük Hayat ve Din","Allah Sevgisi","Peygamberlerin Sevgisi","Ahlaki Değerlerimiz","Haklar ve Sorumluluklar"],
+  5:["Allah İnancı","Namaz","Kur'an-ı Kerim","Peygamber Kıssaları","Mimarimizde Dinî Motifler"],
+  6:["Peygamber ve İlahi Kitap İnancı","Ramazan ve Oruç","Ahlaki Davranışlar","Peygamberliğinden Önce Hz. Muhammed","Kültürümüzdeki Dinî Motifler"],
+  7:["Melek ve Ahiret İnancı","Hac, Umre ve Kurban","İslam Düşüncesinde Yorumlar","Peygamber Olarak Hz. Muhammed","Yaşayan Dünya Dinleri"],
+  8:["Kader İnancı","Zekât ve Sadaka","Din ve Hayat","Hz. Muhammed'in Örnekliği","Kur'an-ı Kerim ve Özellikleri"]
+};
+const DERSLER = [
+  {id:"dkab", ad:"Din Kültürü (DKAB)", siniflar:[4,5,6,7,8]},
+  {id:"ph",   ad:"Peygamberimizin Hayatı", siniflar:[5,6,7,8]},
+  {id:"tdb",  ad:"Temel Dini Bilgiler"},
+  {id:"lgs",  ad:"LGS Soruları"}
+];
+let ders="dkab", sinif=5;
+try{ const k=JSON.parse(localStorage.getItem("ozetSecim")||"{}"); if(k.ders) ders=k.ders; if(k.sinif) sinif=k.sinif; }catch(e){}
+
+function kart(etiket, baslik, dosya, tum){
+  const yol="pdf/"+dosya;
+  return `<div class="kart${tum?" tum":""}"><span class="etiket">${etiket}</span><h3>${baslik}</h3>
+    <div class="butonlar"><a class="btn ac" href="${yol}" target="_blank" rel="noopener">Özeti Aç</a>
+    <a class="btn indir" href="${yol}" download>İndir</a></div></div>`;
+}
+function ciz(){
+  try{ localStorage.setItem("ozetSecim",JSON.stringify({ders,sinif})); }catch(e){}
+  const d=DERSLER.find(x=>x.id===ders);
+  document.getElementById("sekmeler").innerHTML=DERSLER.map(x=>
+    `<button class="sekme${x.id===ders?" aktif":""}" onclick="dersSec('${x.id}')">${x.ad}</button>`).join("");
+  const sa=document.getElementById("sinifAlani");
+  if(d.siniflar){
+    if(!d.siniflar.includes(sinif)) sinif=d.siniflar[0];
+    sa.style.display="";
+    document.getElementById("siniflar").innerHTML=d.siniflar.map(s=>
+      `<button class="sinif${s===sinif?" aktif":""}" onclick="sinifSec(${s})">${s}. Sınıf</button>`).join("");
+  } else sa.style.display="none";
+  let h="", b="";
+  if(ders==="dkab"){
+    b=`${sinif}. Sınıf Din Kültürü ve Ahlak Bilgisi`;
+    h=kart("Tüm Üniteler", `${sinif}. Sınıf Tüm Ünitelerin Özeti`, `dkab-${sinif}-tum.pdf`, true);
+    DKAB[sinif].forEach((ad,i)=> h+=kart(`${i+1}. Ünite`, ad, `dkab-${sinif}-unite${i+1}.pdf`));
+  } else if(ders==="ph"){
+    b=`${sinif}. Sınıf Peygamberimizin Hayatı`;
+    h=kart("Tüm Üniteler", `${sinif}. Sınıf Peygamberimizin Hayatı Özeti`, `ph-${sinif}-tum.pdf`, true);
+  } else if(ders==="tdb"){
+    b="Temel Dini Bilgiler";
+    h=kart("Tüm Üniteler","Temel Dini Bilgiler (İslam 1) Özeti","tdb-1-tum.pdf",true)
+     +kart("Tüm Üniteler","Temel Dini Bilgiler (İslam 2) Özeti","tdb-2-tum.pdf",true);
+  } else {
+    b="LGS Din Kültürü Soruları";
+    h=kart("Soru Kitapçığı","LGS DKAB Soruları (Ünite ve Kazanıma Göre)","lgs-dkab-sorulari.pdf",true);
+  }
+  document.getElementById("bolumBaslik").textContent=b;
+  document.getElementById("izgara").innerHTML=h;
+}
+function dersSec(x){ders=x;ciz();}
+function sinifSec(s){sinif=s;ciz();}
+ciz();
+</script>
+</body>
+</html>
