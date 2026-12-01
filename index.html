@@ -68,9 +68,16 @@ const DKAB = {
   7:["Melek ve Ahiret İnancı","Hac, Umre ve Kurban","İslam Düşüncesinde Yorumlar","Peygamber Olarak Hz. Muhammed","Yaşayan Dünya Dinleri"],
   8:["Kader İnancı","Zekât ve Sadaka","Din ve Hayat","Hz. Muhammed'in Örnekliği","Kur'an-ı Kerim ve Özellikleri"]
 };
+const KURAN = {
+  5:["Kur'an-ı Kerim'i Tanıyorum","Kur'an-ı Kerim'i Okumaya Giriş","Kur'an-ı Kerim'i Öğreniyorum","Kur'an-ı Kerim'i Okuyorum"],
+  6:["Kur'an-ı Kerim'i Tanıyorum","Kur'an-ı Kerim'i Okumaya Giriş","Kur'an-ı Kerim'i Öğreniyorum","Kur'an-ı Kerim'i Okuyorum"],
+  7:["Kur'an-ı Kerim'i Tanıyorum","Kur'an-ı Kerim'i Okumaya Giriş","Kur'an-ı Kerim'i Öğreniyorum","Kur'an-ı Kerim'i Okuyorum"],
+  8:["1. Ünite 1. Bölüm: Kur'an-ı Kerim'i Tanıyalım","1. Ünite 2. Bölüm: Kıssa ve Hucurat Suresi","2. Ünite 1. Bölüm: Tecvit I (İdgam, Sakin Mim, Ra)","2. Ünite 2. Bölüm: Tecvit II ve Ezberler"]
+};
 const DERSLER = [
   {id:"dkab", ad:"Din Kültürü (DKAB)", siniflar:[4,5,6,7,8]},
   {id:"ph",   ad:"Peygamberimizin Hayatı", siniflar:[5,6,7,8]},
+  {id:"kuran", ad:"Kur'an-ı Kerim", siniflar:[5,6,7,8]},
   {id:"tdb",  ad:"Temel Dini Bilgiler"},
   {id:"lgs",  ad:"LGS Soruları"}
 ];
@@ -103,6 +110,10 @@ function ciz(){
   } else if(ders==="ph"){
     b=`${sinif}. Sınıf Peygamberimizin Hayatı`;
     h=kart("Tüm Üniteler", `${sinif}. Sınıf Peygamberimizin Hayatı Özeti`, `ph-${sinif}-tum.pdf`, true);
+  } else if(ders==="kuran"){
+    b=`${sinif}. Sınıf Kur'an-ı Kerim`;
+    h=kart("Tüm Bölümler", `${sinif}. Sınıf Kur'an-ı Kerim Özeti`, `kuran-${sinif}-tum.pdf`, true);
+    KURAN[sinif].forEach((ad,i)=> h+=kart(sinif===8?`${i+1}. Bölüm`:`${i+1}. Tema`, ad, `kuran-${sinif}-${i+1}.pdf`));
   } else if(ders==="tdb"){
     b="Temel Dini Bilgiler";
     h=kart("Tüm Üniteler","Temel Dini Bilgiler (İslam 1) Özeti","tdb-1-tum.pdf",true)
