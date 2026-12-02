@@ -55,7 +55,7 @@
   </div>
   <h2 class="bolum-baslik" id="bolumBaslik"></h2>
   <div class="izgara" id="izgara"></div>
-  <p class="bilgi"><b>Özeti Aç</b> düğmesi özeti yeni sekmede açar. <b>İndir</b> düğmesi PDF dosyasını cihaza kaydeder.</p>
+  <p class="bilgi"><b>Özeti Aç</b> / <b>Soruları Aç</b> düğmesi dosyayı yeni sekmede açar. <b>İndir</b> düğmesi PDF dosyasını cihaza kaydeder.</p>
 </div>
 
 <footer>Hazırlayan: Mehmet Ali SUKAS · Din Kültürü ve Ahlak Bilgisi Öğretmeni · 2026</footer>
@@ -84,10 +84,10 @@ const DERSLER = [
 let ders="dkab", sinif=5;
 try{ const k=JSON.parse(localStorage.getItem("ozetSecim")||"{}"); if(k.ders) ders=k.ders; if(k.sinif) sinif=k.sinif; }catch(e){}
 
-function kart(etiket, baslik, dosya, tum){
+function kart(etiket, baslik, dosya, tum, acEtiket){
   const yol=dosya;
   return `<div class="kart${tum?" tum":""}"><span class="etiket">${etiket}</span><h3>${baslik}</h3>
-    <div class="butonlar"><a class="btn ac" href="${yol}" target="_blank" rel="noopener">Özeti Aç</a>
+    <div class="butonlar"><a class="btn ac" href="${yol}" target="_blank" rel="noopener">${acEtiket||"Özeti Aç"}</a>
     <a class="btn indir" href="${yol}" download>İndir</a></div></div>`;
 }
 function ciz(){
@@ -121,7 +121,7 @@ function ciz(){
      +kart("Eski Müfredat","Temel Dini Bilgiler (İslam 2 – Eski Müfredat) Özeti","tdb-2-eski-tum.pdf",true);
   } else {
     b="LGS Din Kültürü Soruları";
-    h=kart("Soru Kitapçığı","LGS DKAB Soruları (Ünite ve Kazanıma Göre)","lgs-dkab-sorulari.pdf",true);
+    h=kart("Soru Kitapçığı","LGS DKAB Soruları (Ünite ve Kazanıma Göre)","lgs-dkab-sorulari.pdf",true,"Soruları Aç");
   }
   document.getElementById("bolumBaslik").textContent=b;
   document.getElementById("izgara").innerHTML=h;
