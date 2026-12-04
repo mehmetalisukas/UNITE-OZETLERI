@@ -81,6 +81,8 @@ const DERSLER = [
   {id:"tdb",  ad:"Temel Dini Bilgiler"},
   {id:"lgs",  ad:"LGS Soruları"}
 ];
+const PH={"5": ["Çocukluk Yıllarında Peygamberimiz", "Peygamberimizin Çevresindeki Çocuklar", "Rehberim Peygamberim", "Aile Hayatında Peygamberimiz"], "6": ["Gençlik Yıllarında Peygamberimiz", "Peygamberimizin Çevresindeki Gençler", "Rehberim Peygamberim", "Toplumsal Hayatta Peygamberimiz"], "7": ["Hicretten Önce Peygamberimiz", "Peygamberimizin Mekkeli Arkadaşları", "Rehberim Peygamberim", "İlim Hayatında Peygamberimiz"], "8": ["Hicret'ten Sonra Peygamberimiz", "Peygamberimizin Medineli Arkadaşları", "Rehberim Peygamberim", "Çalışma Hayatında Peygamberimiz"]};
+const TDB={"1": ["Dinimiz İslam", "Hayatımız İbadet", "İslam Ölçülü Olmamızı İster", "İslam'la Değerlenen Hayatımız"], "2": ["Rabbimize Yönelmek", "Gözümüzün Nuru Namaz", "Müslüman Kul Hakkını Gözetir", "İslam'ı Temsil Ediyoruz"], "2-eski": ["İslam ve Ahlak", "İslam ve Temizlik", "İslam'ın Direği Namaz", "İslam ve Günlük Hayat"]};
 let ders="dkab", sinif=5;
 try{ const k=JSON.parse(localStorage.getItem("ozetSecim")||"{}"); if(k.ders) ders=k.ders; if(k.sinif) sinif=k.sinif; }catch(e){}
 
@@ -110,15 +112,17 @@ function ciz(){
   } else if(ders==="ph"){
     b=`${sinif}. Sınıf Peygamberimizin Hayatı`;
     h=kart("Tüm Üniteler", `${sinif}. Sınıf Peygamberimizin Hayatı Özeti`, `ph-${sinif}-tum.pdf`, true);
+    PH[sinif].forEach((ad,i)=> h+=kart(`${i+1}. Ünite`, ad, `ph-${sinif}-unite${i+1}.pdf`));
   } else if(ders==="kuran"){
     b=`${sinif}. Sınıf Kur'an-ı Kerim`;
     h=kart("Tüm Bölümler", `${sinif}. Sınıf Kur'an-ı Kerim Özeti`, `kuran-${sinif}-tum.pdf`, true);
     KURAN[sinif].forEach((ad,i)=> h+=kart(sinif===8?`${i+1}. Bölüm`:`${i+1}. Tema`, ad, `kuran-${sinif}-${i+1}.pdf`));
   } else if(ders==="tdb"){
     b="Temel Dini Bilgiler";
-    h=kart("Tüm Üniteler","Temel Dini Bilgiler (İslam 1) Özeti","tdb-1-tum.pdf",true)
-     +kart("Tüm Üniteler","Temel Dini Bilgiler (İslam 2) Özeti","tdb-2-tum.pdf",true)
-     +kart("Eski Müfredat","Temel Dini Bilgiler (İslam 2 – Eski Müfredat) Özeti","tdb-2-eski-tum.pdf",true);
+    const tdbU=(k,et)=>TDB[k].map((ad,i)=>kart(`${et} · ${i+1}. Ünite`, ad, `tdb-${k}-unite${i+1}.pdf`)).join("");
+    h=kart("Tüm Üniteler","Temel Dini Bilgiler (İslam 1) Özeti","tdb-1-tum.pdf",true)+tdbU("1","İslam 1")
+     +kart("Tüm Üniteler","Temel Dini Bilgiler (İslam 2) Özeti","tdb-2-tum.pdf",true)+tdbU("2","İslam 2")
+     +kart("Eski Müfredat","Temel Dini Bilgiler (İslam 2 – Eski Müfredat) Özeti","tdb-2-eski-tum.pdf",true)+tdbU("2-eski","Eski Müfredat");
   } else {
     b="LGS Din Kültürü Soruları";
     h=kart("Soru Kitapçığı","LGS DKAB Soruları (Ünite ve Kazanıma Göre)","lgs-dkab-sorulari.pdf",true,"Soruları Aç");
