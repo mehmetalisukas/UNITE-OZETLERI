@@ -51,10 +51,6 @@
   .sekme:hover{filter:brightness(.96);background:var(--ct)}
   .sekme.aktif{background:var(--c);color:#fff;box-shadow:0 4px 10px rgba(0,0,0,.18);transform:translateY(-1px)}
   .sinif:hover{background:var(--acik)}
-  .kart.tum{border-color:var(--ana)!important;background:var(--acik)!important}
-  .kart.tum .etiket{background:var(--ana)}
-  .bolum-baslik{color:var(--ana)}
-  header{transition:background .2s}
   .bilgi{text-align:center;color:var(--soluk);font-size:15px;margin-top:22px;line-height:1.5}
   footer{text-align:center;padding:16px;color:var(--soluk);font-size:14px;border-top:1px solid var(--cizgi);background:#fff}
 </style>
@@ -120,8 +116,6 @@ function kart(etiket, baslik, dosya, tum, acEtiket, no){
 function ciz(){
   try{ localStorage.setItem("ozetSecim",JSON.stringify({ders,sinif,kitap})); }catch(e){}
   const d=DERSLER.find(x=>x.id===ders);
-  const [c1,c2,c3]=DRENK[ders]; const rs=document.documentElement.style;
-  rs.setProperty("--ana",c1); rs.setProperty("--ana2",c2); rs.setProperty("--acik",c3);
   document.getElementById("sekmeler").innerHTML=DERSLER.map(x=>
     `<button class="sekme${x.id===ders?" aktif":""}" style="--c:${DRENK[x.id][0]};--ct:${DRENK[x.id][2]}" onclick="dersSec('${x.id}')">${x.ad}</button>`).join("");
   const sa=document.getElementById("sinifAlani");
