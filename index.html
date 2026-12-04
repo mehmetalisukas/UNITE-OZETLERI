@@ -23,10 +23,22 @@
   .sekme:hover,.sinif:hover{background:#e8f2ef}
   .sekme.aktif,.sinif.aktif{background:var(--ana);color:#fff}
   .bolum-baslik{text-align:center;font-size:22px;margin:8px 0 18px;color:var(--ana2)}
-  .izgara{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+  .izgara{display:flex;flex-wrap:wrap;justify-content:center;gap:16px}
+  .izgara>.kart{width:calc(50% - 8px)}
+  .izgara>.kart.tum,.izgara>.ayrac{width:100%}
+  @media(max-width:700px){.izgara>.kart{width:100%}}
   .kart{background:var(--kart);border:1px solid var(--cizgi);border-radius:14px;padding:18px;display:flex;flex-direction:column;
     align-items:center;text-align:center;box-shadow:0 2px 6px rgba(0,0,0,.05)}
-  .kart.tum{border:2px solid var(--vurgu);background:#fffaf0}
+  .kart.tum{border:3px solid var(--vurgu);background:#fffaf0;grid-column:1/-1;flex-direction:row;gap:18px;text-align:left;padding:20px 24px}
+  .kart.tum .ust{flex:1}
+  .kart.tum h3{justify-content:flex-start;min-height:0;margin:4px 0 0;font-size:22px}
+  .kart.tum .butonlar{width:auto;min-width:320px}
+  .kart.tum .etiket{font-size:15px;padding:5px 14px}
+  .kart.unite{border:2px solid var(--r);border-top:10px solid var(--r);overflow:hidden;background:var(--t)}
+  .kart.unite .no{width:46px;height:46px;border-radius:50%;background:var(--r);color:#fff;font-weight:800;font-size:24px;display:flex;align-items:center;justify-content:center;margin-bottom:8px}
+  .kart.unite .etiket{background:#fff;color:var(--r);border:2px solid var(--r)}
+  .ayrac{grid-column:1/-1;font-weight:800;color:var(--soluk);font-size:15px;margin:6px 0 -4px;text-align:center;letter-spacing:.5px}
+  @media(max-width:640px){.kart.tum{flex-direction:column;text-align:center}.kart.tum h3{justify-content:center}.kart.tum .butonlar{width:100%;min-width:0}}
   .etiket{display:inline-block;background:var(--vurgu);color:#fff;font-weight:700;font-size:14px;padding:4px 12px;border-radius:20px;margin-bottom:10px}
   .kart h3{font-size:19px;line-height:1.3;margin-bottom:14px;min-height:50px;display:flex;align-items:center;justify-content:center}
   .butonlar{display:flex;gap:10px;justify-content:center;width:100%}
@@ -50,7 +62,7 @@
   <div class="baslik-kucuk">1. Ders seçin</div>
   <div class="sekmeler" id="sekmeler"></div>
   <div id="sinifAlani" style="display:none">
-    <div class="baslik-kucuk">2. Sınıf seçin</div>
+    <div class="baslik-kucuk" id="sinifBaslik">2. Sınıf seçin</div>
     <div class="siniflar" id="siniflar"></div>
   </div>
   <h2 class="bolum-baslik" id="bolumBaslik"></h2>
@@ -78,22 +90,26 @@ const DERSLER = [
   {id:"dkab", ad:"Din Kültürü (DKAB)", siniflar:[4,5,6,7,8]},
   {id:"ph",   ad:"Peygamberimizin Hayatı", siniflar:[5,6,7,8]},
   {id:"kuran", ad:"Kur'an-ı Kerim", siniflar:[5,6,7,8]},
-  {id:"tdb",  ad:"Temel Dini Bilgiler"},
+  {id:"tdb",  ad:"Temel Dini Bilgiler", kitaplar:[["1","İslam 1"],["2","İslam 2"],["2-eski","İslam 2 (Eski Müfredat)"]]},
   {id:"lgs",  ad:"LGS Soruları"}
 ];
 const PH={"5": ["Çocukluk Yıllarında Peygamberimiz", "Peygamberimizin Çevresindeki Çocuklar", "Rehberim Peygamberim", "Aile Hayatında Peygamberimiz"], "6": ["Gençlik Yıllarında Peygamberimiz", "Peygamberimizin Çevresindeki Gençler", "Rehberim Peygamberim", "Toplumsal Hayatta Peygamberimiz"], "7": ["Hicretten Önce Peygamberimiz", "Peygamberimizin Mekkeli Arkadaşları", "Rehberim Peygamberim", "İlim Hayatında Peygamberimiz"], "8": ["Hicret'ten Sonra Peygamberimiz", "Peygamberimizin Medineli Arkadaşları", "Rehberim Peygamberim", "Çalışma Hayatında Peygamberimiz"]};
 const TDB={"1": ["Dinimiz İslam", "Hayatımız İbadet", "İslam Ölçülü Olmamızı İster", "İslam'la Değerlenen Hayatımız"], "2": ["Rabbimize Yönelmek", "Gözümüzün Nuru Namaz", "Müslüman Kul Hakkını Gözetir", "İslam'ı Temsil Ediyoruz"], "2-eski": ["İslam ve Ahlak", "İslam ve Temizlik", "İslam'ın Direği Namaz", "İslam ve Günlük Hayat"]};
-let ders="dkab", sinif=5;
-try{ const k=JSON.parse(localStorage.getItem("ozetSecim")||"{}"); if(k.ders) ders=k.ders; if(k.sinif) sinif=k.sinif; }catch(e){}
+let ders="dkab", sinif=5, kitap="1";
+try{ const k=JSON.parse(localStorage.getItem("ozetSecim")||"{}"); if(k.ders) ders=k.ders; if(k.sinif) sinif=k.sinif; if(k.kitap) kitap=k.kitap; }catch(e){}
 
-function kart(etiket, baslik, dosya, tum, acEtiket){
+const RENK=[["#2f8a55","#eef8f1"],["#d9772e","#fff4e8"],["#2f8a80","#eaf6f4"],["#3563c9","#edf2fd"],["#5a46b5","#f1eefb"]];
+function kart(etiket, baslik, dosya, tum, acEtiket, no){
   const yol=dosya;
-  return `<div class="kart${tum?" tum":""}"><span class="etiket">${etiket}</span><h3>${baslik}</h3>
-    <div class="butonlar"><a class="btn ac" href="${yol}" target="_blank" rel="noopener">${acEtiket||"Özeti Aç"}</a>
-    <a class="btn indir" href="${yol}" download>İndir</a></div></div>`;
+  const btn=`<div class="butonlar"><a class="btn ac" href="${yol}" target="_blank" rel="noopener">${acEtiket||"Özeti Aç"}</a>
+    <a class="btn indir" href="${yol}" download>İndir</a></div>`;
+  if(tum) return `<div class="kart tum"><div class="ust"><span class="etiket">📚 ${etiket}</span><h3>${baslik}</h3></div>${btn}</div>`;
+  if(no){ const [r,t]=RENK[(no-1)%5];
+    return `<div class="kart unite" style="--r:${r};--t:${t}"><div class="no">${no}</div><span class="etiket">${etiket}</span><h3>${baslik}</h3>${btn}</div>`; }
+  return `<div class="kart"><span class="etiket">${etiket}</span><h3>${baslik}</h3>${btn}</div>`;
 }
 function ciz(){
-  try{ localStorage.setItem("ozetSecim",JSON.stringify({ders,sinif})); }catch(e){}
+  try{ localStorage.setItem("ozetSecim",JSON.stringify({ders,sinif,kitap})); }catch(e){}
   const d=DERSLER.find(x=>x.id===ders);
   document.getElementById("sekmeler").innerHTML=DERSLER.map(x=>
     `<button class="sekme${x.id===ders?" aktif":""}" onclick="dersSec('${x.id}')">${x.ad}</button>`).join("");
@@ -101,28 +117,37 @@ function ciz(){
   if(d.siniflar){
     if(!d.siniflar.includes(sinif)) sinif=d.siniflar[0];
     sa.style.display="";
+    document.getElementById("sinifBaslik").textContent="2. Sınıf seçin";
     document.getElementById("siniflar").innerHTML=d.siniflar.map(s=>
       `<button class="sinif${s===sinif?" aktif":""}" onclick="sinifSec(${s})">${s}. Sınıf</button>`).join("");
+  } else if(d.kitaplar){
+    if(!d.kitaplar.some(k=>k[0]===kitap)) kitap=d.kitaplar[0][0];
+    sa.style.display="";
+    document.getElementById("sinifBaslik").textContent="2. Kitap seçin";
+    document.getElementById("siniflar").innerHTML=d.kitaplar.map(([v,ad])=>
+      `<button class="sinif${v===kitap?" aktif":""}" onclick="kitapSec('${v}')">${ad}</button>`).join("");
   } else sa.style.display="none";
   let h="", b="";
   if(ders==="dkab"){
     b=`${sinif}. Sınıf Din Kültürü ve Ahlak Bilgisi`;
     h=kart("Tüm Üniteler", `${sinif}. Sınıf Tüm Ünitelerin Özeti`, `dkab-${sinif}-tum.pdf`, true);
-    DKAB[sinif].forEach((ad,i)=> h+=kart(`${i+1}. Ünite`, ad, `dkab-${sinif}-unite${i+1}.pdf`));
+    h+='<div class="ayrac">— ÜNİTE ÜNİTE —</div>';
+    DKAB[sinif].forEach((ad,i)=> h+=kart(`${i+1}. Ünite`, ad, `dkab-${sinif}-unite${i+1}.pdf`,false,null,i+1));
   } else if(ders==="ph"){
     b=`${sinif}. Sınıf Peygamberimizin Hayatı`;
     h=kart("Tüm Üniteler", `${sinif}. Sınıf Peygamberimizin Hayatı Özeti`, `ph-${sinif}-tum.pdf`, true);
-    PH[sinif].forEach((ad,i)=> h+=kart(`${i+1}. Ünite`, ad, `ph-${sinif}-unite${i+1}.pdf`));
+    h+='<div class="ayrac">— ÜNİTE ÜNİTE —</div>';
+    PH[sinif].forEach((ad,i)=> h+=kart(`${i+1}. Ünite`, ad, `ph-${sinif}-unite${i+1}.pdf`,false,null,i+1));
   } else if(ders==="kuran"){
     b=`${sinif}. Sınıf Kur'an-ı Kerim`;
     h=kart("Tüm Bölümler", `${sinif}. Sınıf Kur'an-ı Kerim Özeti`, `kuran-${sinif}-tum.pdf`, true);
-    KURAN[sinif].forEach((ad,i)=> h+=kart(sinif===8?`${i+1}. Bölüm`:`${i+1}. Tema`, ad, `kuran-${sinif}-${i+1}.pdf`));
+    h+='<div class="ayrac">— TEMA TEMA —</div>'.replace('TEMA TEMA',sinif===8?'BÖLÜM BÖLÜM':'TEMA TEMA');
+    KURAN[sinif].forEach((ad,i)=> h+=kart(sinif===8?`${i+1}. Bölüm`:`${i+1}. Tema`, ad, `kuran-${sinif}-${i+1}.pdf`,false,null,i+1));
   } else if(ders==="tdb"){
-    b="Temel Dini Bilgiler";
-    const tdbU=(k,et)=>TDB[k].map((ad,i)=>kart(`${et} · ${i+1}. Ünite`, ad, `tdb-${k}-unite${i+1}.pdf`)).join("");
-    h=kart("Tüm Üniteler","Temel Dini Bilgiler (İslam 1) Özeti","tdb-1-tum.pdf",true)+tdbU("1","İslam 1")
-     +kart("Tüm Üniteler","Temel Dini Bilgiler (İslam 2) Özeti","tdb-2-tum.pdf",true)+tdbU("2","İslam 2")
-     +kart("Eski Müfredat","Temel Dini Bilgiler (İslam 2 – Eski Müfredat) Özeti","tdb-2-eski-tum.pdf",true)+tdbU("2-eski","Eski Müfredat");
+    const ad={"1":"İslam 1","2":"İslam 2","2-eski":"İslam 2 (Eski Müfredat)"}[kitap];
+    b=`Temel Dini Bilgiler · ${ad}`;
+    h=kart("Tüm Üniteler",`Temel Dini Bilgiler (${ad}) Özeti`,`tdb-${kitap}-tum.pdf`,true)+'<div class="ayrac">— ÜNİTE ÜNİTE —</div>';
+    TDB[kitap].forEach((a,i)=> h+=kart(`${i+1}. Ünite`, a, `tdb-${kitap}-unite${i+1}.pdf`,false,null,i+1));
   } else {
     b="LGS Din Kültürü Soruları";
     h=kart("Soru Kitapçığı","LGS DKAB Soruları (Ünite ve Kazanıma Göre)","lgs-dkab-sorulari.pdf",true,"Soruları Aç");
@@ -132,6 +157,7 @@ function ciz(){
 }
 function dersSec(x){ders=x;ciz();}
 function sinifSec(s){sinif=s;ciz();}
+function kitapSec(k){kitap=k;ciz();}
 ciz();
 </script>
 </body>
