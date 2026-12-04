@@ -50,7 +50,9 @@
   .sekme{border:3px solid var(--c);background:var(--ct);color:var(--c)}
   .sekme:hover{filter:brightness(.96);background:var(--ct)}
   .sekme.aktif{background:var(--c);color:#fff;box-shadow:0 4px 10px rgba(0,0,0,.18);transform:translateY(-1px)}
-  .sinif:hover{background:var(--acik)}
+  .sinif{border:3px solid var(--c);background:var(--ct);color:var(--c)}
+  .sinif:hover{filter:brightness(.96);background:var(--ct)}
+  .sinif.aktif{background:var(--c);color:#fff;box-shadow:0 4px 10px rgba(0,0,0,.18);transform:translateY(-1px)}
   .bilgi{text-align:center;color:var(--soluk);font-size:15px;margin-top:22px;line-height:1.5}
   footer{text-align:center;padding:16px;color:var(--soluk);font-size:14px;border-top:1px solid var(--cizgi);background:#fff}
 </style>
@@ -91,6 +93,7 @@ const KURAN = {
   8:["1. Ünite 1. Bölüm: Kur'an-ı Kerim'i Tanıyalım","1. Ünite 2. Bölüm: Kıssa ve Hucurat Suresi","2. Ünite 1. Bölüm: Tecvit I (İdgam, Sakin Mim, Ra)","2. Ünite 2. Bölüm: Tecvit II ve Ezberler"]
 };
 const DRENK={"dkab": ["#1f7a5c", "#134d3a", "#e6f3ee"], "ph": ["#a3342b", "#74221c", "#fbeae8"], "kuran": ["#24305e", "#161e3d", "#e7eaf5"], "tdb": ["#7048b0", "#4e2f80", "#f0eafa"], "lgs": ["#b8701a", "#83500f", "#fbf0e0"]};
+const SRENK={4:["#0e8a8f","#e4f5f5"],5:["#2e7d32","#e9f5ea"],6:["#e07a1f","#fdf0e3"],7:["#c2185b","#fce9f1"],8:["#3553c9","#e9eefb"],"1":["#0e8a8f","#e4f5f5"],"2":["#e07a1f","#fdf0e3"],"2-eski":["#6b4f2a","#f3ede4"]};
 const DERSLER = [
   {id:"dkab", ad:"Din Kültürü (DKAB)", siniflar:[4,5,6,7,8]},
   {id:"ph",   ad:"Peygamberimizin Hayatı", siniflar:[5,6,7,8]},
@@ -124,13 +127,13 @@ function ciz(){
     sa.style.display="";
     document.getElementById("sinifBaslik").textContent="2. Sınıf seçin";
     document.getElementById("siniflar").innerHTML=d.siniflar.map(s=>
-      `<button class="sinif${s===sinif?" aktif":""}" onclick="sinifSec(${s})">${s}. Sınıf</button>`).join("");
+      `<button class="sinif${s===sinif?" aktif":""}" style="--c:${SRENK[s][0]};--ct:${SRENK[s][1]}" onclick="sinifSec(${s})">${s}. Sınıf</button>`).join("");
   } else if(d.kitaplar){
     if(!d.kitaplar.some(k=>k[0]===kitap)) kitap=d.kitaplar[0][0];
     sa.style.display="";
     document.getElementById("sinifBaslik").textContent="2. Kitap seçin";
     document.getElementById("siniflar").innerHTML=d.kitaplar.map(([v,ad])=>
-      `<button class="sinif${v===kitap?" aktif":""}" onclick="kitapSec('${v}')">${ad}</button>`).join("");
+      `<button class="sinif${v===kitap?" aktif":""}" style="--c:${SRENK[v][0]};--ct:${SRENK[v][1]}" onclick="kitapSec('${v}')">${ad}</button>`).join("");
   } else sa.style.display="none";
   let h="", b="";
   if(ders==="dkab"){
