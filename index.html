@@ -121,7 +121,7 @@ const TDB={"1": ["Dinimiz İslam", "Hayatımız İbadet", "İslam Ölçülü Olm
 let ders="dkab", sinif=5, kitap="1";
 try{ const k=JSON.parse(localStorage.getItem("ozetSecim")||"{}"); if(k.ders) ders=k.ders; if(k.sinif) sinif=k.sinif; if(k.kitap) kitap=k.kitap; }catch(e){}
 
-const RENK=[["#2f8a55","#eef8f1"],["#d9772e","#fff4e8"],["#c2185b","#fdecf3"],["#3563c9","#edf2fd"],["#5a46b5","#f1eefb"]];
+const RENK=[["#2f8a55","#eef8f1"],["#d9772e","#fff4e8"],["#c2185b","#fdecf3"],["#3563c9","#edf2fd"],["#5a46b5","#f1eefb"],["#0e8a8f","#e4f5f5"],["#7a5a12","#f8f0dc"]];
 function kart(etiket, baslik, dosya, tum, acEtiket, no){
   const yol=dosya;
   const btn=`<div class="butonlar"><a class="btn ac" href="${yol}" target="_blank" rel="noopener">${acEtiket||"Özeti Aç"}</a>
