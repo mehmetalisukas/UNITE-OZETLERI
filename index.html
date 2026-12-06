@@ -101,19 +101,24 @@ const DKAB = {
   7:["Melek ve Ahiret İnancı","Hac, Umre ve Kurban","İslam Düşüncesinde Yorumlar","Peygamber Olarak Hz. Muhammed","Yaşayan Dünya Dinleri"],
   8:["Kader İnancı","Zekât ve Sadaka","Din ve Hayat","Hz. Muhammed'in Örnekliği","Kur'an-ı Kerim ve Özellikleri"]
 };
+const LISE = {
+  9:["Allah-İnsan İlişkisi","İslam'da İnanç Esasları","İslam'da İbadetler","İslam'da Ahlak İlkeleri","Kur'an'a Göre Hz. Muhammed"],
+  10:["İslam'da Varlık ve Bilgi","Allah'ı Tanımak","İslam'ın Evrensel Mesajları","Din, Çevre ve Teknoloji","İslam Düşüncesinde İtikadi-Siyasi ve Fıkhi Yorumlar"]
+};
 const KURAN = {
   5:["Kur'an-ı Kerim'i Tanıyorum","Kur'an-ı Kerim'i Okumaya Giriş","Kur'an-ı Kerim'i Öğreniyorum","Kur'an-ı Kerim'i Okuyorum"],
   6:["Kur'an-ı Kerim'i Tanıyorum","Kur'an-ı Kerim'i Okumaya Giriş","Kur'an-ı Kerim'i Öğreniyorum","Kur'an-ı Kerim'i Okuyorum"],
   7:["Kur'an-ı Kerim'i Tanıyorum","Kur'an-ı Kerim'i Okumaya Giriş","Kur'an-ı Kerim'i Öğreniyorum","Kur'an-ı Kerim'i Okuyorum"],
   8:["1. Ünite 1. Bölüm: Kur'an-ı Kerim'in Temel Konuları","1. Ünite 2. Bölüm: Hz. Yakub ve Hz. Yusuf Kıssası","1. Ünite 3. Bölüm: Hucurat Suresi, Neml 19 ve Kavramlar","2. Ünite 1. Bölüm: Tecvit, İdgamlar ve Sakin Mim","2. Ünite 2. Bölüm: Ra'nın Hükümleri","2. Ünite 3. Bölüm: Vakıf, İbtida, Vasıl ve İşaretleri","2. Ünite 4. Bölüm: Secde Ayetleri ve Ezberlenecek Sureler"]
 };
-const DRENK={"dkab": ["#1f7a5c", "#134d3a", "#e6f3ee"], "ph": ["#a3342b", "#74221c", "#fbeae8"], "kuran": ["#24305e", "#161e3d", "#e7eaf5"], "tdb": ["#7048b0", "#4e2f80", "#f0eafa"], "lgs": ["#b8701a", "#83500f", "#fbf0e0"]};
-const SRENK={4:["#0e8a8f","#e4f5f5"],5:["#2e7d32","#e9f5ea"],6:["#e07a1f","#fdf0e3"],7:["#c2185b","#fce9f1"],8:["#3553c9","#e9eefb"],"1":["#0e8a8f","#e4f5f5"],"2":["#e07a1f","#fdf0e3"],"2-eski":["#6b4f2a","#f3ede4"]};
+const DRENK={"dkab": ["#1f7a5c", "#134d3a", "#e6f3ee"], "ph": ["#a3342b", "#74221c", "#fbeae8"], "kuran": ["#24305e", "#161e3d", "#e7eaf5"], "tdb": ["#7048b0", "#4e2f80", "#f0eafa"], "lise": ["#0b6e8a", "#074a5e", "#e2f2f7"], "lgs": ["#b8701a", "#83500f", "#fbf0e0"]};
+const SRENK={4:["#0e8a8f","#e4f5f5"],5:["#2e7d32","#e9f5ea"],6:["#e07a1f","#fdf0e3"],7:["#c2185b","#fce9f1"],8:["#3553c9","#e9eefb"],9:["#0e8a8f","#e4f5f5"],10:["#2e7d32","#e9f5ea"],11:["#e07a1f","#fdf0e3"],12:["#c2185b","#fce9f1"],"1":["#0e8a8f","#e4f5f5"],"2":["#e07a1f","#fdf0e3"],"2-eski":["#6b4f2a","#f3ede4"]};
 const DERSLER = [
   {id:"dkab", ad:"Din Kültürü (DKAB)", siniflar:[4,5,6,7,8]},
   {id:"ph",   ad:"Peygamberimizin Hayatı", siniflar:[5,6,7,8]},
   {id:"kuran", ad:"Kur'an-ı Kerim", siniflar:[5,6,7,8]},
   {id:"tdb",  ad:"Temel Dini Bilgiler", kitaplar:[["1","İslam 1"],["2","İslam 2"],["2-eski","İslam 2 (Eski Müfredat)"]]},
+  {id:"lise", ad:"Lise Din Kültürü (9-12)", siniflar:[9,10]},
   {id:"lgs",  ad:"LGS Soruları"}
 ];
 const PH={"5": ["Çocukluk Yıllarında Peygamberimiz", "Peygamberimizin Çevresindeki Çocuklar", "Rehberim Peygamberim", "Aile Hayatında Peygamberimiz"], "6": ["Gençlik Yıllarında Peygamberimiz", "Peygamberimizin Çevresindeki Gençler", "Rehberim Peygamberim", "Toplumsal Hayatta Peygamberimiz"], "7": ["Hicretten Önce Peygamberimiz", "Peygamberimizin Mekkeli Arkadaşları", "Rehberim Peygamberim", "İlim Hayatında Peygamberimiz"], "8": ["Peygamberimizin Medine Yılları", "Peygamberimizin Dindeki Konumu", "Peygamberimiz ve Sosyal Hayat", "En Güzel Örnek Peygamberimiz", "İslam Daveti ve Sahabe"]};
@@ -166,6 +171,11 @@ function ciz(){
     h=kart("Tüm Bölümler", `${sinif}. Sınıf Kur'an-ı Kerim Özeti`, `kuran-${sinif}-tum.pdf`, true);
     h+='<div class="ayrac">— TEMA TEMA —</div>'.replace('TEMA TEMA',sinif===8?'BÖLÜM BÖLÜM':'TEMA TEMA');
     KURAN[sinif].forEach((ad,i)=> h+=kart(sinif===8?`${i+1}. Bölüm`:`${i+1}. Tema`, ad, `kuran-${sinif}-${i+1}.pdf`,false,null,i+1));
+  } else if(ders==="lise"){
+    b=`${sinif}. Sınıf (Lise) Din Kültürü ve Ahlak Bilgisi`;
+    h=kart("Tüm Üniteler", `${sinif}. Sınıf Tüm Ünitelerin Özeti`, `lise-${sinif}-tum.pdf`, true);
+    h+='<div class="ayrac">— ÜNİTE ÜNİTE —</div>';
+    LISE[sinif].forEach((ad,i)=> h+=kart(`${i+1}. Ünite`, ad, `lise-${sinif}-${i+1}.pdf`,false,null,i+1));
   } else if(ders==="tdb"){
     const ad={"1":"İslam 1","2":"İslam 2","2-eski":"İslam 2 (Eski Müfredat)"}[kitap];
     b=`Temel Dini Bilgiler · ${ad}`;
@@ -181,6 +191,7 @@ function ciz(){
   if(ders==="dkab") m = sinif===4 ? ["eski","eski"] : sinif===8 ? ["eski","eski"] : ["yeni","yeni"];
   else if(ders==="ph") m = sinif===8 ? ["eski","eski"] : ["yeni","yeni"];
   else if(ders==="kuran") m = sinif===8 ? ["eski","eski"] : ["yeni","yeni"];
+  else if(ders==="lise") m = sinif===12 ? ["eski","eski"] : ["yeni","yeni"];
   else if(ders==="tdb") m = kitap==="2-eski" ? ["eski","eski"] : ["yeni","yeni"];
   const AD={yeni:"Maarif Modeli (Yeni Müfredat)",eski:"Eski Müfredat"};
   let mh="";
