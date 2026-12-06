@@ -127,7 +127,7 @@ function kart(etiket, baslik, dosya, tum, acEtiket, no){
   const btn=`<div class="butonlar"><a class="btn ac" href="${yol}" target="_blank" rel="noopener">${acEtiket||"Özeti Aç"}</a>
     <a class="btn indir" href="${yol}" download>İndir</a></div>`;
   if(tum) return `<div class="kart tum"><div class="ust"><span class="etiket">📚 ${etiket}</span><h3>${baslik}</h3></div>${btn}</div>`;
-  if(no){ const [r,t]=RENK[(no-1)%5];
+  if(no){ const [r,t]=RENK[(no-1)%RENK.length];
     return `<div class="kart unite" style="--r:${r};--t:${t}"><div class="no">${no}</div><span class="etiket">${etiket}</span><h3>${baslik}</h3>${btn}</div>`; }
   return `<div class="kart"><span class="etiket">${etiket}</span><h3>${baslik}</h3>${btn}</div>`;
 }
