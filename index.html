@@ -180,7 +180,7 @@ function ciz(){
   let m=null;
   if(ders==="dkab") m = sinif===4 ? ["yeni","eski"] : sinif===8 ? ["eski","eski"] : ["yeni","yeni"];
   else if(ders==="ph") m = sinif===8 ? ["yeni","eski"] : ["yeni","yeni"];
-  else if(ders==="kuran") m = sinif===8 ? null : ["yeni","yeni"];
+  else if(ders==="kuran") m = sinif===8 ? ["eski","eski"] : ["yeni","yeni"];
   else if(ders==="tdb") m = kitap==="2-eski" ? ["eski","eski"] : ["yeni","yeni"];
   const AD={yeni:"Maarif Modeli (Yeni Müfredat)",eski:"Eski Müfredat"};
   let mh="";
