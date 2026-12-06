@@ -64,6 +64,11 @@
   footer{background:#162027;color:#a9b6bf;border-top:1px solid #2c3a44}
   .kart{box-shadow:0 4px 14px rgba(0,0,0,.35)}
   header{box-shadow:0 2px 10px rgba(0,0,0,.4)}
+  #mufredat{text-align:center;margin:-8px 0 16px}
+  .mf{display:inline-block;font-weight:800;font-size:15px;padding:6px 16px;border-radius:999px;color:#fff}
+  .mf.yeni{background:#1f8a5c}
+  .mf.eski{background:#b8701a}
+  .mfu{max-width:640px;margin:10px auto 0;background:#fff4d6;color:#5c3b00;border:2px solid #e0a11a;border-radius:10px;padding:10px 14px;font-size:15px;line-height:1.4}
 </style>
 </head>
 <body>
@@ -81,6 +86,7 @@
     <div class="siniflar" id="siniflar"></div>
   </div>
   <h2 class="bolum-baslik" id="bolumBaslik"></h2>
+  <div id="mufredat"></div>
   <div class="izgara" id="izgara"></div>
   <p class="bilgi"><b>Özeti Aç</b> / <b>Soruları Aç</b> düğmesi dosyayı yeni sekmede açar. <b>İndir</b> düğmesi PDF dosyasını cihaza kaydeder.</p>
 </div>
@@ -170,6 +176,17 @@ function ciz(){
     h=kart("Soru Kitapçığı","LGS DKAB Soruları (Ünite ve Kazanıma Göre)","lgs-dkab-sorulari.pdf",true,"Soruları Aç");
   }
   document.getElementById("bolumBaslik").textContent=b;
+  // müfredat etiketi: [özetin müfredatı, bu yıl okutulan müfredat]
+  let m=null;
+  if(ders==="dkab") m = sinif===4 ? ["yeni","eski"] : sinif===8 ? ["eski","eski"] : ["yeni","yeni"];
+  else if(ders==="ph") m = sinif===8 ? ["yeni","eski"] : ["yeni","yeni"];
+  else if(ders==="kuran") m = sinif===8 ? null : ["yeni","yeni"];
+  else if(ders==="tdb") m = kitap==="2-eski" ? ["eski","eski"] : ["yeni","yeni"];
+  const AD={yeni:"Maarif Modeli (Yeni Müfredat)",eski:"Eski Müfredat"};
+  let mh="";
+  if(m){ mh=`<span class="mf ${m[0]}">${AD[m[0]]}</span>`;
+    if(m[0]!==m[1]) mh+=`<div class="mfu">Dikkat: Bu sınıfta bu yıl <b>eski müfredat</b> okutuluyor. Aşağıdaki özetler yeni müfredata göredir. Eski müfredat özetleri hazırlanıyor.</div>`; }
+  document.getElementById("mufredat").innerHTML=mh;
   document.getElementById("izgara").innerHTML=h;
 }
 function dersSec(x){ders=x;ciz();}
