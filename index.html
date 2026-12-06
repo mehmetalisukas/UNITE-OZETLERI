@@ -95,7 +95,7 @@
 
 <script>
 const DKAB = {
-  4:["Günlük Hayat ve Din","Allah Sevgisi","Peygamberlerin Sevgisi","Ahlaki Değerlerimiz","Haklar ve Sorumluluklar"],
+  4:["Günlük Hayattaki Dinî İfadeler","İslam'ı Tanıyalım","Güzel Ahlak","Hz. Muhammed'i Tanıyalım","Din ve Temizlik"],
   5:["Allah İnancı","Namaz","Kur'an-ı Kerim","Peygamber Kıssaları","Mimarimizde Dinî Motifler"],
   6:["Peygamber ve İlahi Kitap İnancı","Ramazan ve Oruç","Ahlaki Davranışlar","Peygamberliğinden Önce Hz. Muhammed","Kültürümüzdeki Dinî Motifler"],
   7:["Melek ve Ahiret İnancı","Hac, Umre ve Kurban","İslam Düşüncesinde Yorumlar","Peygamber Olarak Hz. Muhammed","Yaşayan Dünya Dinleri"],
@@ -116,7 +116,7 @@ const DERSLER = [
   {id:"tdb",  ad:"Temel Dini Bilgiler", kitaplar:[["1","İslam 1"],["2","İslam 2"],["2-eski","İslam 2 (Eski Müfredat)"]]},
   {id:"lgs",  ad:"LGS Soruları"}
 ];
-const PH={"5": ["Çocukluk Yıllarında Peygamberimiz", "Peygamberimizin Çevresindeki Çocuklar", "Rehberim Peygamberim", "Aile Hayatında Peygamberimiz"], "6": ["Gençlik Yıllarında Peygamberimiz", "Peygamberimizin Çevresindeki Gençler", "Rehberim Peygamberim", "Toplumsal Hayatta Peygamberimiz"], "7": ["Hicretten Önce Peygamberimiz", "Peygamberimizin Mekkeli Arkadaşları", "Rehberim Peygamberim", "İlim Hayatında Peygamberimiz"], "8": ["Hicret'ten Sonra Peygamberimiz", "Peygamberimizin Medineli Arkadaşları", "Rehberim Peygamberim", "Çalışma Hayatında Peygamberimiz"]};
+const PH={"5": ["Çocukluk Yıllarında Peygamberimiz", "Peygamberimizin Çevresindeki Çocuklar", "Rehberim Peygamberim", "Aile Hayatında Peygamberimiz"], "6": ["Gençlik Yıllarında Peygamberimiz", "Peygamberimizin Çevresindeki Gençler", "Rehberim Peygamberim", "Toplumsal Hayatta Peygamberimiz"], "7": ["Hicretten Önce Peygamberimiz", "Peygamberimizin Mekkeli Arkadaşları", "Rehberim Peygamberim", "İlim Hayatında Peygamberimiz"], "8": ["Peygamberimizin Medine Yılları", "Peygamberimizin Dindeki Konumu", "Peygamberimiz ve Sosyal Hayat", "En Güzel Örnek Peygamberimiz", "İslam Daveti ve Sahabe"]};
 const TDB={"1": ["Dinimiz İslam", "Hayatımız İbadet", "İslam Ölçülü Olmamızı İster", "İslam'la Değerlenen Hayatımız"], "2": ["Rabbimize Yönelmek", "Gözümüzün Nuru Namaz", "Müslüman Kul Hakkını Gözetir", "İslam'ı Temsil Ediyoruz"], "2-eski": ["İslam ve Ahlak", "İslam ve Temizlik", "İslam'ın Direği Namaz", "İslam ve Günlük Hayat"]};
 let ders="dkab", sinif=5, kitap="1";
 try{ const k=JSON.parse(localStorage.getItem("ozetSecim")||"{}"); if(k.ders) ders=k.ders; if(k.sinif) sinif=k.sinif; if(k.kitap) kitap=k.kitap; }catch(e){}
@@ -178,8 +178,8 @@ function ciz(){
   document.getElementById("bolumBaslik").textContent=b;
   // müfredat etiketi: [özetin müfredatı, bu yıl okutulan müfredat]
   let m=null;
-  if(ders==="dkab") m = sinif===4 ? ["yeni","eski"] : sinif===8 ? ["eski","eski"] : ["yeni","yeni"];
-  else if(ders==="ph") m = sinif===8 ? ["yeni","eski"] : ["yeni","yeni"];
+  if(ders==="dkab") m = sinif===4 ? ["eski","eski"] : sinif===8 ? ["eski","eski"] : ["yeni","yeni"];
+  else if(ders==="ph") m = sinif===8 ? ["eski","eski"] : ["yeni","yeni"];
   else if(ders==="kuran") m = sinif===8 ? ["eski","eski"] : ["yeni","yeni"];
   else if(ders==="tdb") m = kitap==="2-eski" ? ["eski","eski"] : ["yeni","yeni"];
   const AD={yeni:"Maarif Modeli (Yeni Müfredat)",eski:"Eski Müfredat"};
