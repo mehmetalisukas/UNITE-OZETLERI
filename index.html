@@ -1,98 +1,83 @@
 <!DOCTYPE html>
-<html lang="tr">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ders Özetleri · Mehmet Ali SUKAS</title>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ders Özetleri · Mehmet Ali Sukas</title>
 <style>
-  :root{
-    --bg:#1e2a32; --kart:#ffffff; --yazi:#1f2a33; --soluk:#5d6b76;
-    --ana:#1f7a5c; --ana2:#134d3a; --acik:#e6f3ee; --vurgu:#c8963e; --cizgi:#e2ddd2;
-  }
-  *{box-sizing:border-box;margin:0;padding:0}
-  body{font-family:"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--yazi);min-height:100vh;display:flex;flex-direction:column}
-  header{background:linear-gradient(135deg,var(--ana),var(--ana2));color:#fff;text-align:center;padding:28px 16px 22px}
-  header h1{font-size:clamp(24px,4vw,38px);letter-spacing:.5px}
-  header p{margin-top:6px;opacity:.9;font-size:clamp(14px,2vw,18px)}
-  .kapsayici{width:100%;max-width:1100px;margin:0 auto;padding:20px 16px 40px;flex:1}
-  .baslik-kucuk{text-align:center;color:var(--soluk);font-weight:600;margin:6px 0 10px;font-size:15px}
-  .sekmeler,.siniflar{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-bottom:18px}
-  .sekme,.sinif{border:2px solid var(--ana);background:#fff;color:var(--ana);font-size:17px;font-weight:700;
-    padding:12px 20px;border-radius:12px;cursor:pointer;min-width:150px;transition:.15s}
-  .sinif{min-width:110px;font-size:18px}
-  .sekme:hover,.sinif:hover{background:#e8f2ef}
-  .sekme.aktif,.sinif.aktif{background:var(--ana);color:#fff}
-  .bolum-baslik{text-align:center;font-size:22px;margin:8px 0 18px;color:var(--ana2)}
-  .izgara{display:flex;flex-wrap:wrap;justify-content:center;gap:16px}
-  .izgara>.kart{width:calc(50% - 8px)}
-  .izgara>.kart.tum,.izgara>.ayrac{width:100%}
-  @media(max-width:700px){.izgara>.kart{width:100%}}
-  .kart{background:var(--kart);border:1px solid var(--cizgi);border-radius:14px;padding:18px;display:flex;flex-direction:column;
-    align-items:center;text-align:center;box-shadow:0 2px 6px rgba(0,0,0,.05)}
-  .kart.tum{border:3px solid var(--vurgu);background:#fffaf0;grid-column:1/-1;flex-direction:row;gap:18px;text-align:left;padding:20px 24px}
-  .kart.tum .ust{flex:1}
-  .kart.tum h3{justify-content:flex-start;min-height:0;margin:4px 0 0;font-size:22px}
-  .kart.tum .butonlar{width:auto;min-width:320px}
-  .kart.tum .etiket{font-size:15px;padding:5px 14px}
-  .kart.unite{border:2px solid var(--r);border-top:10px solid var(--r);overflow:hidden;background:var(--t)}
-  .kart.unite .no{width:46px;height:46px;border-radius:50%;background:var(--r);color:#fff;font-weight:800;font-size:24px;display:flex;align-items:center;justify-content:center;margin-bottom:8px}
-  .kart.unite .etiket{background:#fff;color:var(--r);border:2px solid var(--r)}
-  .ayrac{grid-column:1/-1;font-weight:800;color:var(--soluk);font-size:15px;margin:6px 0 -4px;text-align:center;letter-spacing:.5px}
-  @media(max-width:640px){.kart.tum{flex-direction:column;text-align:center}.kart.tum h3{justify-content:center}.kart.tum .butonlar{width:100%;min-width:0}}
-  .etiket{display:inline-block;background:var(--vurgu);color:#fff;font-weight:700;font-size:14px;padding:4px 12px;border-radius:20px;margin-bottom:10px}
-  .kart h3{font-size:19px;line-height:1.3;margin-bottom:14px;min-height:50px;display:flex;align-items:center;justify-content:center}
-  .butonlar{display:flex;gap:10px;justify-content:center;width:100%}
-  .btn{flex:1;text-decoration:none;font-weight:700;font-size:16px;padding:12px 10px;border-radius:10px;text-align:center}
-  .btn.ac{background:var(--ana);color:#fff}
-  .btn.ac:hover{background:var(--ana2)}
-  .btn.indir{background:#fff;color:var(--ana);border:2px solid var(--ana)}
-  .btn.indir:hover{background:#e8f2ef}
-  .sekme{border:3px solid var(--c);background:var(--ct);color:var(--c)}
-  .sekme:hover{filter:brightness(.96);background:var(--ct)}
-  .sekme.aktif{background:var(--c);color:#fff;box-shadow:0 4px 10px rgba(0,0,0,.18);transform:translateY(-1px)}
-  .sinif{border:3px solid var(--c);background:var(--ct);color:var(--c)}
-  .sinif:hover{filter:brightness(.96);background:var(--ct)}
-  .sinif.aktif{background:var(--c);color:#fff;box-shadow:0 4px 10px rgba(0,0,0,.18);transform:translateY(-1px)}
-  .bilgi{text-align:center;color:var(--soluk);font-size:15px;margin-top:22px;line-height:1.5}
-  footer{text-align:center;padding:16px;color:var(--soluk);font-size:14px;border-top:1px solid var(--cizgi);background:#fff}
-  body{background:var(--bg)}
-  .baslik-kucuk{color:#c9d4dc}
-  .bolum-baslik{color:#ffffff}
-  .ayrac{color:#c9d4dc!important}
-  .bilgi{color:#c9d4dc}
-  .bilgi b{color:#fff}
-  footer{background:#162027;color:#a9b6bf;border-top:1px solid #2c3a44}
-  .kart{box-shadow:0 4px 14px rgba(0,0,0,.35)}
-  header{box-shadow:0 2px 10px rgba(0,0,0,.4)}
-  #mufredat{text-align:center;margin:-8px 0 16px}
-  .mf{display:inline-block;font-weight:800;font-size:15px;padding:6px 16px;border-radius:999px;color:#fff}
-  .mf.yeni{background:#1f8a5c}
-  .mf.eski{background:#b8701a}
-  .mfu{max-width:640px;margin:10px auto 0;background:#fff4d6;color:#5c3b00;border:2px solid #e0a11a;border-radius:10px;padding:10px 14px;font-size:15px;line-height:1.4}
-</style>
-</head>
-<body>
+*{box-sizing:border-box}
+:root{--ink:#1d2433;--mut:#667085;--bg:#f4f2ee;--line:#e4dfd5;--gold:#c9a24a}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;display:flex;flex-direction:column}
+header{background:linear-gradient(135deg,#1f2a44,#2d3d63);color:#fff;text-align:center;padding:34px 16px 30px;border-bottom:4px solid var(--gold)}
+header h1{margin:0;font-size:clamp(1.5rem,3.2vw,2.2rem);letter-spacing:.01em}
+header p{margin:8px 0 0;color:#d9deea;font-size:1rem}
+header .vr{display:inline-block;margin-top:14px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:6px 16px;font-weight:700;font-size:.92rem;color:#ffe3a3}
+main{flex:1;width:100%;max-width:1120px;margin:0 auto;padding:28px 16px 40px}
+.stats{display:flex;gap:14px;justify-content:center;margin:0 auto 26px;max-width:520px}
+.stats div{flex:1;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center;color:var(--mut);font-size:.9rem;box-shadow:0 2px 6px rgba(20,30,50,.05)}
+.stats b{display:block;font-size:1.6rem;color:var(--ink);margin-top:2px}
+h2.t{text-align:center;font-size:1.25rem;margin:0 0 18px;color:var(--ink)}
+.grid{display:flex;flex-wrap:wrap;justify-content:center;gap:16px}.grid .card{flex:0 1 190px;min-width:170px}
+.card{position:relative;background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px 20px 20px;text-align:center;cursor:pointer;transition:transform .15s,box-shadow .15s;box-shadow:0 3px 10px rgba(20,30,50,.06);overflow:hidden;font:inherit;color:inherit;width:100%}
+.card::before{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:var(--c)}
+.card:hover,.card:focus-visible{transform:translateY(-3px);box-shadow:0 10px 24px rgba(20,30,50,.12);outline:none}
+.card .ic{width:68px;height:68px;margin:4px auto 12px;border-radius:50%;display:grid;place-items:center;font-size:2rem;background:var(--l)}
+.card h3{margin:0;font-size:1.08rem;min-height:2.6em;display:flex;align-items:center;justify-content:center;color:var(--c)}
+.card p{margin:6px 0 14px;color:var(--mut);font-size:.92rem}
+.card .go{display:inline-block;font-weight:800;font-size:.95rem;color:#fff;background:var(--c);border-radius:999px;padding:8px 20px}
+.bar{display:flex;align-items:center;justify-content:center;position:relative;margin:0 0 22px;min-height:46px}
+.back{position:absolute;left:0;top:50%;transform:translateY(-50%);font:inherit;font-weight:800;font-size:.95rem;background:#fff;border:1px solid var(--line);border-radius:999px;padding:9px 16px;cursor:pointer;color:var(--ink);box-shadow:0 2px 6px rgba(20,30,50,.06)}
+.back:hover{background:#faf8f4}
+.ch{display:flex;align-items:center;gap:12px}
+.ch .ic{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-size:1.5rem;background:var(--l)}
+.ch h2{margin:0;font-size:clamp(1.2rem,2.6vw,1.6rem);color:var(--c)}
+.gr{display:flex;flex-wrap:wrap;justify-content:center;gap:18px}.gr .g{flex:0 1 300px;min-width:260px}
+.g{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 3px 10px rgba(20,30,50,.06);display:flex;flex-direction:column;gap:12px;text-align:center;border-top:6px solid var(--c)}
+.g .n{font-size:2rem;font-weight:900;color:var(--c);line-height:1}
+.g h4{margin:0;font-size:1.02rem;color:var(--ink)}
+.g .vk{font-size:.82rem;color:var(--mut);min-height:1.1em}
+.bt{display:flex;gap:10px}
+.bt a{flex:1;text-decoration:none;font-weight:800;font-size:1rem;padding:11px 8px;border-radius:12px;border:2px solid var(--c);transition:filter .15s}
+.bt a:hover{filter:brightness(1.08)}
+.bt a small{display:block;font-weight:600;font-size:.72rem;margin-top:2px;opacity:.9}
+.bt .a{background:var(--c);color:#fff}.bt .i{background:#fff;color:var(--c)}
+.note{margin:28px auto 0;max-width:760px;background:#fff;border:1px solid var(--line);border-left:5px solid var(--gold);border-radius:12px;padding:12px 16px;font-size:.92rem;color:#4a4231;text-align:center}
+footer{text-align:center;color:var(--mut);font-size:.85rem;padding:18px 12px 24px;border-top:1px solid var(--line);background:#fbfaf7}
+footer b{color:var(--ink)}
+@media (max-width:620px){.bar{flex-direction:column;gap:12px}.back{position:static;transform:none}}
+.gc{cursor:pointer;font:inherit;color:inherit;transition:transform .15s,box-shadow .15s}
+.gc:hover,.gc:focus-visible{transform:translateY(-3px);box-shadow:0 10px 24px rgba(20,30,50,.12);outline:none}
+.gc .go{align-self:center;display:inline-block;font-weight:800;font-size:.95rem;color:#fff;background:var(--c);border-radius:999px;padding:8px 22px}
+.gr.u .g{flex:0 1 330px}
+.g .no{width:46px;height:46px;margin:0 auto;border-radius:50%;background:var(--c);color:#fff;font-weight:900;font-size:1.35rem;display:grid;place-items:center}
+.g .et{font-size:.85rem;font-weight:800;color:var(--c);letter-spacing:.02em}
+.g h4{min-height:2.6em;display:flex;align-items:center;justify-content:center}
+.g .ick{font-size:.86rem;color:#4a5160;line-height:1.45;text-align:left;background:var(--l,#f6f4ef);border-radius:10px;padding:10px 12px}
+.g .ick b{color:var(--c)}
+.wide{max-width:1012px;margin:0 auto 18px;background:#fffaf0;border:2px solid var(--gold);border-radius:18px;padding:18px 22px;display:flex;align-items:center;gap:18px;box-shadow:0 3px 10px rgba(20,30,50,.06)}
+.wide .tx{flex:1;text-align:left}.wide .tx .et{font-weight:800;color:#8a6a1c;font-size:.88rem}.wide .tx h4{margin:4px 0 0;font-size:1.15rem}
+.wide .bt{min-width:300px}
+.ayr{text-align:center;color:var(--mut);font-weight:800;font-size:.85rem;letter-spacing:.12em;margin:4px 0 14px}
+.mf{text-align:center;margin:-8px 0 18px}.mf span{display:inline-block;font-weight:800;font-size:.85rem;padding:5px 14px;border-radius:999px;color:#fff}
+.mf .yeni{background:#2f7a57}.mf .eski{background:#b8701a}
+.g.yk{opacity:.6}.g.yk .bt span{flex:1;font-weight:800;padding:11px 8px;border-radius:12px;border:2px dashed #bbb;color:#888;background:#f3f3f3}
+@media (max-width:640px){.wide{flex-direction:column;text-align:center}.wide .tx{text-align:center}.wide .bt{min-width:0;width:100%}}
+#dersler{max-width:1000px;margin:0 auto}#dersler .card{flex:0 1 300px}
+.bt a{text-align:center}
+.gr.c2{max-width:700px;margin:0 auto}
+</style></head><body>
 <header>
-  <h1>Ders Özetleri</h1>
-  <p>Din Kültürü ve Ahlak Bilgisi · Peygamberimizin Hayatı · Kur'an-ı Kerim · Temel Dini Bilgiler</p>
-  <p><b>Son güncelleme: 6 Aralık 2026</b></p>
+ <h1>Ders Özetleri</h1>
+ <p>Din Kültürü · Peygamberimizin Hayatı · Kur’an-ı Kerim · Temel Dini Bilgiler · Lise · LGS</p>
+ <span class="vr">Son güncelleme · 6 Aralık 2026</span>
 </header>
-
-<div class="kapsayici">
-  <div class="baslik-kucuk">1. Ders seçin</div>
-  <div class="sekmeler" id="sekmeler"></div>
-  <div id="sinifAlani" style="display:none">
-    <div class="baslik-kucuk" id="sinifBaslik">2. Sınıf seçin</div>
-    <div class="siniflar" id="siniflar"></div>
-  </div>
-  <h2 class="bolum-baslik" id="bolumBaslik"></h2>
-  <div id="mufredat"></div>
-  <div class="izgara" id="izgara"></div>
-  <p class="bilgi"><b>Özeti Aç</b> / <b>Soruları Aç</b> düğmesi dosyayı yeni sekmede açar. <b>İndir</b> düğmesi PDF dosyasını cihaza kaydeder.</p>
-</div>
-
-<footer>Hazırlayan: Mehmet Ali SUKAS · Din Kültürü ve Ahlak Bilgisi Öğretmeni · 2026</footer>
-
+<main>
+ <section id="home"><h2 class="t">Ders seçin</h2><div class="grid" id="dersler"></div></section>
+ <section id="sayfa" hidden>
+  <div class="bar"><button class="back" id="geri" type="button"></button><div class="ch" id="baslik"></div></div>
+  <div class="mf" id="mf"></div>
+  <div id="icerik"></div>
+ </section>
+ <div class="note"><b>Aç</b> düğmesi PDF dosyasını yeni sekmede açar. <b>İndir</b> düğmesi dosyayı cihaza kaydeder.</div>
+</main>
+<footer>Hazırlayan <b>Mehmet Ali Sukas</b> · DKAB Öğretmeni · 2026</footer>
 <script>
 const DKAB = {
   4:["Günlük Hayattaki Dinî İfadeler","İslam'ı Tanıyalım","Güzel Ahlak","Hz. Muhammed'i Tanıyalım","Din ve Temizlik"],
@@ -125,87 +110,40 @@ const DERSLER = [
 ];
 const PH={"5": ["Çocukluk Yıllarında Peygamberimiz", "Peygamberimizin Çevresindeki Çocuklar", "Rehberim Peygamberim", "Aile Hayatında Peygamberimiz"], "6": ["Gençlik Yıllarında Peygamberimiz", "Peygamberimizin Çevresindeki Gençler", "Rehberim Peygamberim", "Toplumsal Hayatta Peygamberimiz"], "7": ["Hicretten Önce Peygamberimiz", "Peygamberimizin Mekkeli Arkadaşları", "Rehberim Peygamberim", "İlim Hayatında Peygamberimiz"], "8": ["Peygamberimizin Medine Yılları", "Peygamberimizin Dindeki Konumu", "Peygamberimiz ve Sosyal Hayat", "En Güzel Örnek Peygamberimiz", "İslam Daveti ve Sahabe"]};
 const TDB={"1": ["Dinimiz İslam", "Hayatımız İbadet", "İslam Ölçülü Olmamızı İster", "İslam'la Değerlenen Hayatımız"], "2": ["Rabbimize Yönelmek", "Gözümüzün Nuru Namaz", "Müslüman Kul Hakkını Gözetir", "İslam'ı Temsil Ediyoruz"], "2-eski": ["İslam ve Ahlak", "İslam ve Temizlik", "İslam'ın Direği Namaz", "İslam ve Günlük Hayat"]};
-let ders="dkab", sinif=5, kitap="1";
-try{ const k=JSON.parse(localStorage.getItem("ozetSecim")||"{}"); if(k.ders) ders=k.ders; if(k.sinif) sinif=k.sinif; if(k.kitap) kitap=k.kitap; }catch(e){}
 
-const RENK=[["#2f8a55","#eef8f1"],["#d9772e","#fff4e8"],["#c2185b","#fdecf3"],["#3563c9","#edf2fd"],["#5a46b5","#f1eefb"],["#0e8a8f","#e4f5f5"],["#7a5a12","#f8f0dc"]];
-function kart(etiket, baslik, dosya, tum, acEtiket, no){
-  const yol=dosya;
-  const btn=`<div class="butonlar"><a class="btn ac" href="${yol}" target="_blank" rel="noopener">${acEtiket||"Özeti Aç"}</a>
-    <a class="btn indir" href="${yol}" download>İndir</a></div>`;
-  if(tum) return `<div class="kart tum"><div class="ust"><span class="etiket">📚 ${etiket}</span><h3>${baslik}</h3></div>${btn}</div>`;
-  if(no){ const [r,t]=RENK[(no-1)%RENK.length];
-    return `<div class="kart unite" style="--r:${r};--t:${t}"><div class="no">${no}</div><span class="etiket">${etiket}</span><h3>${baslik}</h3>${btn}</div>`; }
-  return `<div class="kart"><span class="etiket">${etiket}</span><h3>${baslik}</h3>${btn}</div>`;
+var D=[
+ {id:'dkab',ad:'Din Kültürü ve Ahlak Bilgisi',kisa:'4–8. sınıflar',ic:'🕌',c:'#2f7a57',l:'#e6f2ec',s:[4,5,6,7,8]},
+ {id:'ph',ad:'Peygamberimizin Hayatı',kisa:'5–8. sınıflar',ic:'🕋',c:'#a3392f',l:'#f8e9e7',s:[5,6,7,8]},
+ {id:'kuran',ad:'Kur’an-ı Kerim',kisa:'5–8. sınıflar',ic:'📖',c:'#2b3a8c',l:'#e8eaf6',s:[5,6,7,8]},
+ {id:'tdb',ad:'Temel Dini Bilgiler',kisa:'İslam 1 · İslam 2',ic:'📘',c:'#6a48a6',l:'#efe9f7',s:['1','2','2-eski']},
+ {id:'lise',ad:'Lise Din Kültürü',kisa:'9–12. sınıflar',ic:'🎓',c:'#0b6e8a',l:'#e2f2f7',s:[9,10,11,12]},
+ {id:'lgs',ad:'LGS Soruları',kisa:'8. sınıf · Din Kültürü',ic:'📝',c:'#137580',l:'#e1f0f1'}
+];
+var TAD={'1':'İslam 1','2':'İslam 2','2-eski':'İslam 2 (Eski Müfredat)'};
+function el(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e;}
+function bt(f,ac){return '<div class="bt"><a class="a" href="'+f+'" target="_blank" rel="noopener">▶ '+(ac||'Aç')+'</a><a class="i" href="'+f+'" download>⬇ İndir</a></div>';}
+function sad(d,s){return d.id==='tdb'?TAD[s]:s+'. Sınıf';}
+function home(){var h=document.getElementById('dersler');D.forEach(function(d){var b=el('button','card','<div class="ic">'+d.ic+'</div><h3>'+d.ad+'</h3><p>'+d.kisa+'</p><span class="go">Aç →</span>');b.type='button';b.style.setProperty('--c',d.c);b.style.setProperty('--l',d.l);b.onclick=function(){location.hash=d.id};h.appendChild(b);});}
+function baslik(d,t){var b=document.getElementById('baslik');b.style.setProperty('--c',d.c);b.style.setProperty('--l',d.l);b.innerHTML='<div class="ic">'+d.ic+'</div><h2>'+t+'</h2>';}
+function uniteler(d,s){
+ if(d.id==='dkab')return{t:s+'. Sınıf Din Kültürü ve Ahlak Bilgisi',tum:['Tüm Üniteler',s+'. Sınıf Tüm Ünitelerin Özeti','dkab-'+s+'-tum.pdf'],ay:'ÜNİTE ÜNİTE',u:DKAB[s].map(function(a,i){return[(i+1)+'. Ünite',a,'dkab-'+s+'-unite'+(i+1)+'.pdf']}),m:(s===4||s===8)?'eski':'yeni'};
+ if(d.id==='ph')return{t:s+'. Sınıf Peygamberimizin Hayatı',tum:['Tüm Üniteler',s+'. Sınıf Peygamberimizin Hayatı Özeti','ph-'+s+'-tum.pdf'],ay:'ÜNİTE ÜNİTE',u:PH[s].map(function(a,i){return[(i+1)+'. Ünite',a,'ph-'+s+'-unite'+(i+1)+'.pdf']}),m:s===8?'eski':'yeni'};
+ if(d.id==='kuran'){var b8=s===8;return{t:s+'. Sınıf Kur’an-ı Kerim',tum:['Tüm Bölümler',s+'. Sınıf Kur’an-ı Kerim Özeti','kuran-'+s+'-tum.pdf'],ay:b8?'BÖLÜM BÖLÜM':'TEMA TEMA',u:KURAN[s].map(function(a,i){return[(i+1)+(b8?'. Bölüm':'. Tema'),a,'kuran-'+s+'-'+(i+1)+'.pdf']}),m:b8?'eski':'yeni'};}
+ if(d.id==='lise')return{t:s+'. Sınıf (Lise) Din Kültürü ve Ahlak Bilgisi',tum:['Tüm Üniteler',s+'. Sınıf Tüm Ünitelerin Özeti','lise-'+s+'-tum.pdf'],ay:'ÜNİTE ÜNİTE',u:LISE[s].map(function(a,i){return[(i+1)+'. Ünite',a,'lise-'+s+'-'+(i+1)+'.pdf']}),m:s===12?'eski':'yeni'};
+ if(d.id==='tdb')return{t:'Temel Dini Bilgiler · '+TAD[s],tum:['Tüm Üniteler','Temel Dini Bilgiler ('+TAD[s]+') Özeti','tdb-'+s+'-tum.pdf'],ay:'ÜNİTE ÜNİTE',u:TDB[s].map(function(a,i){return[(i+1)+'. Ünite',a,'tdb-'+s+'-unite'+(i+1)+'.pdf']}),m:s==='2-eski'?'eski':'yeni'};
 }
-function ciz(){
-  try{ localStorage.setItem("ozetSecim",JSON.stringify({ders,sinif,kitap})); }catch(e){}
-  const d=DERSLER.find(x=>x.id===ders);
-  document.getElementById("sekmeler").innerHTML=DERSLER.map(x=>
-    `<button class="sekme${x.id===ders?" aktif":""}" style="--c:${DRENK[x.id][0]};--ct:${DRENK[x.id][2]}" onclick="dersSec('${x.id}')">${x.ad}</button>`).join("");
-  const sa=document.getElementById("sinifAlani");
-  if(d.siniflar){
-    if(!d.siniflar.includes(sinif)) sinif=d.siniflar[0];
-    sa.style.display="";
-    document.getElementById("sinifBaslik").textContent="2. Sınıf seçin";
-    document.getElementById("siniflar").innerHTML=d.siniflar.map(s=>
-      `<button class="sinif${s===sinif?" aktif":""}" style="--c:${SRENK[s][0]};--ct:${SRENK[s][1]}" onclick="sinifSec(${s})">${s}. Sınıf</button>`).join("");
-  } else if(d.kitaplar){
-    if(!d.kitaplar.some(k=>k[0]===kitap)) kitap=d.kitaplar[0][0];
-    sa.style.display="";
-    document.getElementById("sinifBaslik").textContent="2. Kitap seçin";
-    document.getElementById("siniflar").innerHTML=d.kitaplar.map(([v,ad])=>
-      `<button class="sinif${v===kitap?" aktif":""}" style="--c:${SRENK[v][0]};--ct:${SRENK[v][1]}" onclick="kitapSec('${v}')">${ad}</button>`).join("");
-  } else sa.style.display="none";
-  let h="", b="";
-  if(ders==="dkab"){
-    b=`${sinif}. Sınıf Din Kültürü ve Ahlak Bilgisi`;
-    h=kart("Tüm Üniteler", `${sinif}. Sınıf Tüm Ünitelerin Özeti`, `dkab-${sinif}-tum.pdf`, true);
-    h+='<div class="ayrac">— ÜNİTE ÜNİTE —</div>';
-    DKAB[sinif].forEach((ad,i)=> h+=kart(`${i+1}. Ünite`, ad, `dkab-${sinif}-unite${i+1}.pdf`,false,null,i+1));
-  } else if(ders==="ph"){
-    b=`${sinif}. Sınıf Peygamberimizin Hayatı`;
-    h=kart("Tüm Üniteler", `${sinif}. Sınıf Peygamberimizin Hayatı Özeti`, `ph-${sinif}-tum.pdf`, true);
-    h+='<div class="ayrac">— ÜNİTE ÜNİTE —</div>';
-    PH[sinif].forEach((ad,i)=> h+=kart(`${i+1}. Ünite`, ad, `ph-${sinif}-unite${i+1}.pdf`,false,null,i+1));
-  } else if(ders==="kuran"){
-    b=`${sinif}. Sınıf Kur'an-ı Kerim`;
-    h=kart("Tüm Bölümler", `${sinif}. Sınıf Kur'an-ı Kerim Özeti`, `kuran-${sinif}-tum.pdf`, true);
-    h+='<div class="ayrac">— TEMA TEMA —</div>'.replace('TEMA TEMA',sinif===8?'BÖLÜM BÖLÜM':'TEMA TEMA');
-    KURAN[sinif].forEach((ad,i)=> h+=kart(sinif===8?`${i+1}. Bölüm`:`${i+1}. Tema`, ad, `kuran-${sinif}-${i+1}.pdf`,false,null,i+1));
-  } else if(ders==="lise"){
-    b=`${sinif}. Sınıf (Lise) Din Kültürü ve Ahlak Bilgisi`;
-    h=kart("Tüm Üniteler", `${sinif}. Sınıf Tüm Ünitelerin Özeti`, `lise-${sinif}-tum.pdf`, true);
-    h+='<div class="ayrac">— ÜNİTE ÜNİTE —</div>';
-    LISE[sinif].forEach((ad,i)=> h+=kart(`${i+1}. Ünite`, ad, `lise-${sinif}-${i+1}.pdf`,false,null,i+1));
-  } else if(ders==="tdb"){
-    const ad={"1":"İslam 1","2":"İslam 2","2-eski":"İslam 2 (Eski Müfredat)"}[kitap];
-    b=`Temel Dini Bilgiler · ${ad}`;
-    h=kart("Tüm Üniteler",`Temel Dini Bilgiler (${ad}) Özeti`,`tdb-${kitap}-tum.pdf`,true)+'<div class="ayrac">— ÜNİTE ÜNİTE —</div>';
-    TDB[kitap].forEach((a,i)=> h+=kart(`${i+1}. Ünite`, a, `tdb-${kitap}-unite${i+1}.pdf`,false,null,i+1));
-  } else {
-    b="LGS Din Kültürü Soruları";
-    h=kart("Soru Kitapçığı","LGS DKAB Soruları (Ünite ve Kazanıma Göre)","lgs-dkab-sorulari.pdf",true,"Soruları Aç");
-  }
-  document.getElementById("bolumBaslik").textContent=b;
-  // müfredat etiketi: [özetin müfredatı, bu yıl okutulan müfredat]
-  let m=null;
-  if(ders==="dkab") m = sinif===4 ? ["eski","eski"] : sinif===8 ? ["eski","eski"] : ["yeni","yeni"];
-  else if(ders==="ph") m = sinif===8 ? ["eski","eski"] : ["yeni","yeni"];
-  else if(ders==="kuran") m = sinif===8 ? ["eski","eski"] : ["yeni","yeni"];
-  else if(ders==="lise") m = sinif===12 ? ["eski","eski"] : ["yeni","yeni"];
-  else if(ders==="tdb") m = kitap==="2-eski" ? ["eski","eski"] : ["yeni","yeni"];
-  const AD={yeni:"Maarif Modeli (Yeni Müfredat)",eski:"Eski Müfredat"};
-  let mh="";
-  if(m){ mh=`<span class="mf ${m[0]}">${AD[m[0]]}</span>`;
-    if(m[0]!==m[1]) mh+=`<div class="mfu">Dikkat: Bu sınıfta bu yıl <b>eski müfredat</b> okutuluyor. Aşağıdaki özetler yeni müfredata göredir. Eski müfredat özetleri hazırlanıyor.</div>`; }
-  document.getElementById("mufredat").innerHTML=mh;
-  document.getElementById("izgara").innerHTML=h;
-}
-function dersSec(x){ders=x;ciz();}
-function sinifSec(s){sinif=s;ciz();}
-function kitapSec(k){kitap=k;ciz();}
-ciz();
-</script>
-</body>
-</html>
+function show(html,back,bto,d,t,m){document.getElementById('home').hidden=true;document.getElementById('sayfa').hidden=false;var g=document.getElementById('geri');g.textContent='← '+back;g.onclick=function(){location.hash=bto};baslik(d,t);
+ document.getElementById('mf').innerHTML=m?'<span class="'+m+'">'+(m==='yeni'?'Maarif Modeli (Yeni Müfredat)':'Eski Müfredat')+'</span>':'';document.getElementById('icerik').innerHTML=html;}
+function route(){var h=decodeURIComponent(location.hash.slice(1)).split('/'),d=D.filter(function(x){return x.id===h[0]})[0];
+ if(!d){document.getElementById('home').hidden=false;document.getElementById('sayfa').hidden=true;window.scrollTo(0,0);return;}
+ if(d.id==='lgs'){show('<div class="wide"><div class="tx"><div class="et">📚 Soru Kitapçığı</div><h4>LGS DKAB Soruları (Ünite ve Kazanıma Göre)</h4></div>'+bt('lgs-dkab-sorulari.pdf','Soruları Aç')+'</div>','Tüm Dersler','',d,'LGS Din Kültürü Soruları');styl(d);window.scrollTo(0,0);return;}
+ var s=h[1];if(s!=null&&d.id!=='tdb')s=parseInt(s,10);
+ if(s==null||d.s.indexOf(s)<0){var x='<div class="gr">';d.s.forEach(function(v){var n=d.id==='tdb'?'TDB '+String(v).replace('-eski',''):v;
+   x+='<button type="button" class="g gc" data-s="'+v+'"><div class="n">'+n+'</div><h4>'+(d.id==='tdb'?TAD[v]:v+'. Sınıf')+'</h4><div class="vk">'+(d.id==='kuran'?'Tüm tema ve bölümler':'Tüm üniteler ve ünite ünite özetler')+'</div><span class="go">Özetleri Aç →</span></button>';});
+  show(x+'</div>','Tüm Dersler','',d,d.ad);[].forEach.call(document.querySelectorAll('.gc'),function(b){b.onclick=function(){location.hash=d.id+'/'+b.getAttribute('data-s')}});styl(d);window.scrollTo(0,0);return;}
+ var U=uniteler(d,s),x='<div class="wide"><div class="tx"><div class="et">📚 '+U.tum[0]+'</div><h4>'+U.tum[1]+'</h4></div>'+bt(U.tum[2],'Özeti Aç')+'</div><div class="ayr">— '+U.ay+' —</div><div class="gr u'+(U.u.length===4?' c2':'')+'">';
+ U.u.forEach(function(u,i){x+='<div class="g"><div class="no">'+(i+1)+'</div><h4>'+u[1]+'</h4>'+bt(u[2],'Özeti Aç')+'</div>';});
+ show(x+'</div>',d.ad,d.id,d,U.t,U.m);styl(d);window.scrollTo(0,0);}
+function styl(d){[].forEach.call(document.querySelectorAll('#icerik .g,#icerik .wide .bt'),function(e){e.style.setProperty('--c',d.c);e.style.setProperty('--l',d.l)});}
+window.addEventListener('hashchange',route);home();route();
+</script></body></html>
