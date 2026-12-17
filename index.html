@@ -77,7 +77,7 @@ footer b{color:var(--ink)}
   <div class="mf" id="mf"></div>
   <div id="icerik"></div>
  </section>
- <div class="note"><b>Aç</b> düğmesi PDF dosyasını yeni sekmede açar. <b>İndir</b> düğmesi dosyayı cihaza kaydeder.<br><b>Testleri Aç</b> kazanım ve ünite testlerini açar; <b>Puanlama</b> sayfasında öğrencinin cevap formu telefonla okutulur.</div>
+ <div class="note"><b>Aç</b> düğmesi PDF dosyasını yeni sekmede açar. <b>İndir</b> düğmesi dosyayı cihaza kaydeder.<br><b>Testleri Aç</b> kazanım ve ünite testlerini açar; <b>Cevap ve Puanlama</b> sayfasında öğrencinin cevap formu telefonla okutulur.</div>
 </main>
 <footer>Hazırlayan <b>Mehmet Ali Sukas</b> · DKAB Öğretmeni · 2026</footer>
 <script>
@@ -144,7 +144,7 @@ function route(){var h=decodeURIComponent(location.hash.slice(1)).split('/'),d=D
    x+='<button type="button" class="g gc" data-s="'+v+'"><div class="n">'+n+'</div><h4>'+(d.id==='tdb'?TAD[v]:v+'. Sınıf')+'</h4><div class="vk">'+(d.id==='kuran'?'Tüm tema ve bölümler':(d.id==='dkab'&&v>=5?'Ünite özetleri, kazanım ve ünite testleri':'Tüm üniteler ve ünite ünite özetler'))+'</div><span class="go">Özetleri Aç →</span></button>';});
   show(x+'</div>','Tüm Dersler','',d,d.ad);[].forEach.call(document.querySelectorAll('.gc'),function(b){b.onclick=function(){location.hash=d.id+'/'+b.getAttribute('data-s')}});styl(d);window.scrollTo(0,0);return;}
  var U=uniteler(d,s),x='<div class="wide"><div class="tx"><div class="et">📚 '+U.tum[0]+'</div><h4>'+U.tum[1]+'</h4></div>'+bt(U.tum[2],'Özeti Aç')+'</div>'+((d.id==='dkab'&&s>=5)?'<div class="wide" style="margin-top:14px"><div class="tx"><div class="et">📝 Tüm Testler</div><h4>'+s+'. Sınıf Tüm Ünitelerin Testleri</h4></div><div class="bt tb" style="margin-top:0"><a class="a" href="testler/dkab-'+s+'-tum-test.pdf" target="_blank" rel="noopener">📝 Testleri Aç</a><a class="i" href="testler/dkab-'+s+'-tum-test.pdf" download>⬇ İndir</a></div></div>':'')+'<div class="ayr">— '+U.ay+' —</div><div class="gr u'+(U.u.length===4?' c2':'')+'">';
- U.u.forEach(function(u,i){var tb=(d.id==='dkab'&&s>=5)?'<div class="bt tb"><a class="a" href="testler/dkab-'+s+'-unite'+(i+1)+'-test.pdf" target="_blank" rel="noopener">📝 Testleri Aç</a><a class="i" href="testler/dkab-'+s+'-unite'+(i+1)+'-cevap.html" target="_blank" rel="noopener">✔ Puanlama</a></div>':'';x+='<div class="g"><div class="no">'+(i+1)+'</div><h4>'+u[1]+'</h4>'+bt(u[2],'Özeti Aç')+tb+'</div>';});
+ U.u.forEach(function(u,i){var tb=(d.id==='dkab'&&s>=5)?'<div class="bt tb"><a class="a" href="testler/dkab-'+s+'-unite'+(i+1)+'-test.pdf" target="_blank" rel="noopener">📝 Testleri Aç</a><a class="i" href="testler/dkab-'+s+'-unite'+(i+1)+'-test.pdf" download>⬇ İndir</a></div><div class="bt tb"><a class="i" href="testler/dkab-'+s+'-unite'+(i+1)+'-cevap.html" target="_blank" rel="noopener">✔ Cevap ve Puanlama</a></div>':'';x+='<div class="g"><div class="no">'+(i+1)+'</div><h4>'+u[1]+'</h4>'+bt(u[2],'Özeti Aç')+tb+'</div>';});
  show(x+'</div>',d.ad,d.id,d,U.t,U.m);styl(d);window.scrollTo(0,0);}
 function styl(d){[].forEach.call(document.querySelectorAll('#icerik .g,#icerik .wide .bt'),function(e){e.style.setProperty('--c',d.c);e.style.setProperty('--l',d.l)});}
 window.addEventListener('hashchange',route);home();route();
