@@ -68,7 +68,7 @@ footer{text-align:center;color:#667085;font-size:.85rem;padding:14px}
 <script src="jsQR.min.js"></script>
 <script>// Optik cevap formu okuyucu (tarayıcıda, kütüphanesiz).
 // Form geometrisi build.py içindeki omr_geo ile aynı olmalıdır (mm).
-function omrGeo(n){const R=Math.ceil(n/3);const G={W:80,x0:11.5,gw:27,dx:5.4,r:2,y0:10,dy:5.2,mk:4,R:R,n:n};G.H=G.y0+(R-1)*G.dy+5;return G}
+function omrGeo(n){const R=Math.ceil(n/3);const G={W:84,x0:10.6,gw:25,dx:5.2,r:2,y0:10,dy:5.2,mk:4,R:R,n:n};G.H=G.y0+(R-1)*G.dy+5;return G}
 function omrBubble(G,i,j){const g=Math.floor(i/G.R),r=i%G.R;return [G.x0+g*G.gw+j*G.dx,G.y0+r*G.dy]}
 function omrHomog(src,dst){ // src[i]=[x,y] (mm) -> dst[i]=[u,v] (px)
  const A=[],b=[];for(let i=0;i<4;i++){const [x,y]=src[i],[u,v]=dst[i];
