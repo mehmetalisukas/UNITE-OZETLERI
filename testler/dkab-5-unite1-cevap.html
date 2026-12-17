@@ -13,6 +13,7 @@ h2{margin:0 0 10px;font-size:1.1rem;text-align:center}
 .tabs button.on{background:#1f2a44;color:#fff}
 .tabs button.u{border-color:#a3631d;color:#a3631d}.tabs button.u.on{background:#a3631d;color:#fff}
 .tname{text-align:center;font-weight:800;color:#1f2a44;margin:0 0 10px}
+.kim{display:flex;gap:8px}.kim input.sn{flex:0 0 22%}.kim input.ad{flex:1}
 input.ad{width:100%;font:inherit;font-size:1rem;padding:10px 12px;border:2px solid #d9d3c7;border-radius:10px;margin:0 0 12px}
 .qs{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:6px 14px}
 .qr{display:flex;align-items:center;gap:6px;padding:3px 4px;border-radius:10px}
@@ -53,7 +54,7 @@ footer{text-align:center;color:#667085;font-size:.85rem;padding:14px}
  <div class="okut"><label class="cam">📷 Cevap Formunu Okut<input type="file" id="foto" accept="image/*" capture="environment" hidden></label>
  <div class="ip">Testin sonundaki cevap formunun fotoğrafını çekin: dört siyah kare ve “Cevaplar” karekodu görünsün, ortam aydınlık olsun. Sayfa karekoddan testi kendisi tanır. Okunan şıkları aşağıda kontrol edip gerekirse dokunarak düzeltebilirsiniz.</div>
  <div id="omrsonuc"></div></div>
- <input class="ad" id="ad" placeholder="Öğrencinin adı soyadı (isteğe bağlı)" autocomplete="off">
+ <div class="kim"><input class="ad sn" id="sinif" placeholder="Sınıfı" autocomplete="off"><input class="ad sn" id="no" placeholder="No" inputmode="numeric" autocomplete="off"><input class="ad" id="ad" placeholder="Adı soyadı" autocomplete="off"></div>
  <div class="qs" id="qs"></div>
  <div class="acts"><button class="p" id="puanla">Puanla</button><button class="l" id="temizle">Temizle</button></div>
  <div class="res" id="res"></div>
@@ -168,21 +169,22 @@ function sec_(id){cur=T.find(t=>t.id==id)||T[0];sec=new Array(cur.a.length).fill
 let son=null;
 function puanla(){let d=0,y=0,b=0,yl=[],bl=[];cur.a.forEach((k,i)=>{const r=$('r'+i);r.querySelectorAll('button').forEach(x=>x.classList.remove('k'));
  if(!sec[i]){b++;bl.push(i+1);r.className='qr b'}else if(sec[i]==k){d++;r.className='qr d'}else{y++;yl.push((i+1)+' ('+sec[i]+'→'+k+')');r.className='qr y';r.querySelector('[data-h="'+k+'"]').classList.add('k')}});
- const n=cur.a.length,puan=Math.round(100*d/n);const ad=$('ad').value.trim();
- son={ad:ad||'Öğrenci',test:cur.ad,d,y,b,puan,yl,bl,cev:sec.map(x=>x||'-').join(''),t:new Date().toLocaleString('tr-TR')};
+ const n=cur.a.length,puan=Math.round(100*d/n);const ad=$('ad').value.trim(),sf=$('sinif').value.trim().toLocaleUpperCase('tr-TR'),no=$('no').value.trim();
+ son={sf,no,ad:ad||'Öğrenci',test:cur.ad,d,y,b,puan,yl,bl,cev:sec.map(x=>x||'-').join(''),t:new Date().toLocaleString('tr-TR')};
  $('res').style.display='block';
  $('res').innerHTML='<div class="big"><div class="d"><b>'+d+'</b>Doğru</div><div class="y"><b>'+y+'</b>Yanlış</div><div class="bo"><b>'+b+'</b>Boş</div><div class="pu"><b>'+puan+'</b>Puan</div></div>'+
  '<p><b>Yanlış sorular:</b> '+(yl.join(', ')||'Yok')+'</p><p><b>Boş sorular:</b> '+(bl.join(', ')||'Yok')+'</p>'+
  '<div class="acts"><button class="p" id="kaydet">Sonucu kaydet</button><button class="s" id="paylas">Sonucu paylaş</button></div>';
  $('kaydet').onclick=kaydet;$('paylas').onclick=()=>paylas(metin(son));}
-function metin(s){return s.ad+' · '+UNITE+' · '+s.test+'\nDoğru: '+s.d+'  Yanlış: '+s.y+'  Boş: '+s.b+'  Puan: '+s.puan+'\nYanlış sorular: '+(s.yl.join(', ')||'Yok')+'\nBoş sorular: '+(s.bl.join(', ')||'Yok')}
+function kimS(s){return [s.sf,s.no?'No '+s.no:'',s.ad].filter(Boolean).join(' · ')}
+function metin(s){return kimS(s)+' · '+UNITE+' · '+s.test+'\nDoğru: '+s.d+'  Yanlış: '+s.y+'  Boş: '+s.b+'  Puan: '+s.puan+'\nYanlış sorular: '+(s.yl.join(', ')||'Yok')+'\nBoş sorular: '+(s.bl.join(', ')||'Yok')}
 async function paylas(tx){if(navigator.share){try{await navigator.share({text:tx});return}catch(e){return}}
  try{await navigator.clipboard.writeText(tx);alert('Sonuç kopyalandı. WhatsApp gibi bir uygulamaya yapıştırabilirsiniz.')}catch(e){prompt('Kopyalayın:',tx)}}
 const oku=()=>JSON.parse(localStorage.getItem(LS)||'[]');
-function kaydet(){if(!son)return;const l=oku();l.push(son);localStorage.setItem(LS,JSON.stringify(l));liste();
- $('kaydet').textContent='Kaydedildi ✓';$('kaydet').disabled=true;$('ad').value='';}
+function kaydet(){if(!son)return;const l=oku();l.push(son);l.sort((x,y)=>(x.sf||'').localeCompare(y.sf||'','tr')||(parseInt(x.no)||0)-(parseInt(y.no)||0));localStorage.setItem(LS,JSON.stringify(l));liste();
+ $('kaydet').textContent='Kaydedildi ✓';$('kaydet').disabled=true;$('ad').value='';$('no').value='';}
 function liste(){const l=oku();if(!l.length){$('kayit').innerHTML='<p class="bos">Henüz kayıt yok. Puanladıktan sonra “Sonucu kaydet”e dokunun.</p>';return}
- $('kayit').innerHTML='<table><tr><th>Öğrenci</th><th>Test</th><th>D</th><th>Y</th><th>B</th><th>Puan</th><th></th></tr>'+l.map((s,i)=>'<tr><td>'+s.ad+'</td><td>'+s.test+'</td><td>'+s.d+'</td><td>'+s.y+'</td><td>'+s.b+'</td><td><b>'+s.puan+'</b></td><td><button data-i="'+i+'" title="Sil">✕</button></td></tr>').join('')+'</table>';
+ $('kayit').innerHTML='<table><tr><th>Sınıf</th><th>No</th><th>Öğrenci</th><th>Test</th><th>D</th><th>Y</th><th>B</th><th>Puan</th><th></th></tr>'+l.map((s,i)=>'<tr><td>'+(s.sf||'')+'</td><td>'+(s.no||'')+'</td><td>'+s.ad+'</td><td>'+s.test+'</td><td>'+s.d+'</td><td>'+s.y+'</td><td>'+s.b+'</td><td><b>'+s.puan+'</b></td><td><button data-i="'+i+'" title="Sil">✕</button></td></tr>').join('')+'</table>';
  $('kayit').querySelectorAll('td button').forEach(b=>b.onclick=()=>{const l=oku();l.splice(+b.dataset.i,1);localStorage.setItem(LS,JSON.stringify(l));liste()})}
 $('puanla').onclick=puanla;
 $('foto').onchange=e=>{const f=e.target.files[0];if(!f)return;$('omrsonuc').innerHTML='<p class="ip">Okunuyor…</p>';
@@ -201,10 +203,10 @@ $('foto').onchange=e=>{const f=e.target.files[0];if(!f)return;$('omrsonuc').inne
   puanla();$('res').scrollIntoView({behavior:'smooth',block:'center'})};
  im.onerror=()=>{$('omrsonuc').innerHTML='<p class="hata">Fotoğraf açılamadı.</p>'};im.src=URL.createObjectURL(f)};$('temizle').onclick=()=>sec_(cur.id);
 $('yaz').onclick=()=>{if(!oku().length)return;document.body.classList.add('yaz');window.print();setTimeout(()=>document.body.classList.remove('yaz'),500)};
-$('csv').onclick=()=>{const l=oku();if(!l.length)return;const r=[['Öğrenci','Test','Doğru','Yanlış','Boş','Puan','Yanlış sorular','Boş sorular','İşaretlenen','Tarih']].concat(l.map(s=>[s.ad,s.test,s.d,s.y,s.b,s.puan,s.yl.join(' '),s.bl.join(' '),s.cev,s.t]));
+$('csv').onclick=()=>{const l=oku();if(!l.length)return;const r=[['Sınıf','No','Öğrenci','Test','Doğru','Yanlış','Boş','Puan','Yanlış sorular','Boş sorular','İşaretlenen','Tarih']].concat(l.map(s=>[s.sf||'',s.no||'',s.ad,s.test,s.d,s.y,s.b,s.puan,s.yl.join(' '),s.bl.join(' '),s.cev,s.t]));
  const csv='\ufeff'+r.map(x=>x.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(';')).join('\r\n');
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download=KOD+'-sonuclar.csv';a.click()};
-$('tpay').onclick=()=>{const l=oku();if(l.length)paylas(UNITE+'\n'+l.map(s=>s.ad+' · '+s.test+' · D '+s.d+' Y '+s.y+' B '+s.b+' · Puan '+s.puan).join('\n'))};
+$('tpay').onclick=()=>{const l=oku();if(l.length)paylas(UNITE+'\n'+l.map(s=>kimS(s)+' · '+s.test+' · D '+s.d+' Y '+s.y+' B '+s.b+' · Puan '+s.puan).join('\n'))};
 $('sil').onclick=()=>{if(confirm('Kaydedilen bütün sonuçlar silinsin mi?')){localStorage.removeItem(LS);liste()}};
 sec_((location.hash||'#k1').slice(1));liste();
 </script></body></html>
