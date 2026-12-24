@@ -71,7 +71,7 @@ footer b{color:var(--ink)}
 <header>
  <h1>Yazılıya Hazırlık Ünite Özetleri ve Testleri</h1>
  <p>Din Kültürü · Peygamberimizin Hayatı · Kur’an-ı Kerim · Temel Dini Bilgiler · Lise · LGS</p>
- <span class="vr">Son güncelleme · 22 Aralık 2026</span>
+ <span class="vr">Son güncelleme · 24 Aralık 2026</span>
 </header>
 <style>.dkbc{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px;max-width:1120px;margin:22px auto 0;padding:0 16px;font:800 1.1rem/1.2 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}.dkbc a{color:#2B3346;text-decoration:none;background:#fff;border:1px solid #e4dfd5;border-radius:999px;padding:9px 20px;box-shadow:0 2px 6px rgba(20,30,50,.06)}.dkbc a:hover{background:#F8F3EA}.dkbc a.gb{background:#2B3346;color:#fff;border-color:#2B3346;margin-right:8px}.dkbc a.gb:hover{background:#3B4560}.dkbc span{color:#b9b1a2;font-size:1.3rem}.dkbc b{color:#2B3346;padding:9px 6px;font-size:1.2rem}@media(max-width:620px){.dkbc{font-size:1rem}.dkbc a.gb{flex-basis:100%;max-width:220px;margin:0 auto 4px;text-align:center}}</style><nav class="dkbc"><a class="gb" href="https://mehmetalisukas.github.io/dkab/" onclick="if(history.length>1&&document.referrer){history.back();return false}">← Geri</a><a href="https://mehmetalisukas.github.io/dkab/">⌂ Ana sayfa</a><span>›</span><b>Yazılıya Hazırlık Ünite Özetleri ve Testleri</b></nav>
 <main>
@@ -123,8 +123,10 @@ var D=[
  {id:'kuran',ad:'Kur’an-ı Kerim',kisa:'5–8. sınıflar',ic:'📖',c:'#323F85',l:'#DCE0F5',s:[5,6,7,8]},
  {id:'tdb',ad:'Temel Dini Bilgiler',kisa:'İslam 1 · İslam 2',ic:'📘',c:'#624497',l:'#E8DDF6',s:['1','2','2-eski']},
  {id:'lise',ad:'Lise Din Kültürü',kisa:'9–12. sınıflar',ic:'🎓',c:'#266E82',l:'#D5EFF7',s:[9,10,11,12]},
- {id:'lgs',ad:'LGS Soruları',kisa:'8. sınıf · Din Kültürü',ic:'📝',c:'#267982',l:'#D5EFF0'}
+ {id:'lgs',ad:'LGS Soruları',kisa:'8. sınıf · Din Kültürü',ic:'📝',c:'#267982',l:'#D5EFF0'},
+ {id:'evrak',ad:'Matbu Evraklar',kisa:'Sınıf rehberliği formları',ic:'🗂️',c:'#5B6475',l:'#E6E9EF'}
 ];
+var EVRAK=[['davranis-tespit-tutanagi','Öğrenci Olumsuz Davranış Tespit Tutanağı','Olay olduğunda öğretmen doldurur.'],['gorusme-ve-davranis-sozlesmesi','Öğrenci Görüşme ve Davranış Sözleşmesi','Görüşme, sözlü uyarı ve öğrenci sözleşmesi.'],['ogrenci-sikayet-dilekcesi','Öğrenci Şikâyet Dilekçesi','Öğrencinin doldurduğu kutucuklu dilekçe.'],['rehberlige-yonlendirme-formu','Rehberlik Servisine Öğrenci Yönlendirme Formu','Öğretmenden rehberlik servisine yönlendirme.']];
 var TAD={'1':'İslam 1','2':'İslam 2','2-eski':'İslam 2 (Eski Müfredat)'};
 function el(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e;}
 function bt(f,ac){return '<div class="bt"><a class="a" href="'+f+'" target="_blank" rel="noopener">▶ '+(ac||'Aç')+'</a><a class="i" href="'+f+'" download>⬇ İndir</a></div>';}
@@ -142,6 +144,7 @@ function show(html,back,bto,d,t,m){document.getElementById('home').hidden=true;d
  document.getElementById('mf').innerHTML=m?'<span class="'+m+'">'+(m==='yeni'?'Maarif Modeli (Yeni Müfredat)':'Eski Müfredat')+'</span>':'';document.getElementById('icerik').innerHTML=html;}
 function route(){var h=decodeURIComponent(location.hash.slice(1)).split('/'),d=D.filter(function(x){return x.id===h[0]})[0];
  if(!d){document.getElementById('home').hidden=false;document.getElementById('sayfa').hidden=true;window.scrollTo(0,0);return;}
+ if(d.id==='evrak'){var x='<div class="gr u c2">';EVRAK.forEach(function(e,i){x+='<div class="g"><div class="no">'+(i+1)+'</div><h4>'+e[1]+'</h4><div class="vk">'+e[2]+'</div><div class="bt"><a class="a" href="matbu/'+e[0]+'.pdf" target="_blank" rel="noopener">▶ PDF Aç<small>Yazdırmak için</small></a><a class="i" href="matbu/'+e[0]+'.docx" download>⬇ Word İndir<small>Düzenlemek için</small></a></div></div>';});show(x+'</div>','Tüm Dersler','',d,'Matbu Evraklar');styl(d);window.scrollTo(0,0);return;}
  if(d.id==='lgs'){show('<div class="wide"><div class="tx"><div class="et">📚 Soru Kitapçığı</div><h4>LGS DKAB Soruları (Ünite ve Kazanıma Göre)</h4></div>'+bt('lgs-dkab-sorulari.pdf','Soruları Aç')+'</div>','Tüm Dersler','',d,'LGS Din Kültürü Soruları');styl(d);window.scrollTo(0,0);return;}
  var s=h[1];if(s!=null&&d.id!=='tdb')s=parseInt(s,10);
  if(s==null||d.s.indexOf(s)<0){var x='<div class="gr">';d.s.forEach(function(v){var n=d.id==='tdb'?'TDB '+String(v).replace('-eski',''):v;
