@@ -123,10 +123,8 @@ var D=[
  {id:'kuran',ad:'Kur’an-ı Kerim',kisa:'5–8. sınıflar',ic:'📖',c:'#323F85',l:'#DCE0F5',s:[5,6,7,8]},
  {id:'tdb',ad:'Temel Dini Bilgiler',kisa:'İslam 1 · İslam 2',ic:'📘',c:'#624497',l:'#E8DDF6',s:['1','2','2-eski']},
  {id:'lise',ad:'Lise Din Kültürü',kisa:'9–12. sınıflar',ic:'🎓',c:'#266E82',l:'#D5EFF7',s:[9,10,11,12]},
- {id:'lgs',ad:'LGS Soruları',kisa:'8. sınıf · Din Kültürü',ic:'📝',c:'#267982',l:'#D5EFF0'},
- {id:'evrak',ad:'Matbu Evraklar',kisa:'Sınıf rehberliği formları',ic:'🗂️',c:'#5B6475',l:'#E6E9EF'}
+ {id:'lgs',ad:'LGS Soruları',kisa:'8. sınıf · Din Kültürü',ic:'📝',c:'#267982',l:'#D5EFF0'}
 ];
-var EVRAK=[['davranis-tespit-tutanagi','Öğrenci Olumsuz Davranış Tespit Tutanağı','Olay olduğunda öğretmen doldurur.'],['gorusme-ve-davranis-sozlesmesi','Öğrenci Görüşme ve Davranış Sözleşmesi','Görüşme, sözlü uyarı ve öğrenci sözleşmesi.'],['ogrenci-sikayet-dilekcesi','Öğrenci Şikâyet Dilekçesi','Öğrencinin doldurduğu kutucuklu dilekçe.'],['rehberlige-yonlendirme-formu','Rehberlik Servisine Öğrenci Yönlendirme Formu','Öğretmenden rehberlik servisine yönlendirme.']];
 var TAD={'1':'İslam 1','2':'İslam 2','2-eski':'İslam 2 (Eski Müfredat)'};
 function el(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e;}
 function bt(f,ac){return '<div class="bt"><a class="a" href="'+f+'" target="_blank" rel="noopener">▶ '+(ac||'Aç')+'</a><a class="i" href="'+f+'" download>⬇ İndir</a></div>';}
@@ -143,8 +141,8 @@ function uniteler(d,s){
 function show(html,back,bto,d,t,m){document.getElementById('home').hidden=true;document.getElementById('sayfa').hidden=false;var g=document.getElementById('geri');g.textContent='← '+back;g.onclick=function(){location.hash=bto};baslik(d,t);
  document.getElementById('mf').innerHTML=m?'<span class="'+m+'">'+(m==='yeni'?'Maarif Modeli (Yeni Müfredat)':'Eski Müfredat')+'</span>':'';document.getElementById('icerik').innerHTML=html;}
 function route(){var h=decodeURIComponent(location.hash.slice(1)).split('/'),d=D.filter(function(x){return x.id===h[0]})[0];
+ if(h[0]==='evrak'){location.replace('/dkab/cizelge/#g6');return;}
  if(!d){document.getElementById('home').hidden=false;document.getElementById('sayfa').hidden=true;window.scrollTo(0,0);return;}
- if(d.id==='evrak'){var x='<div class="gr u c2">';EVRAK.forEach(function(e,i){x+='<div class="g"><div class="no">'+(i+1)+'</div><h4>'+e[1]+'</h4><div class="vk">'+e[2]+'</div><div class="bt"><a class="a" href="matbu/'+e[0]+'.pdf" target="_blank" rel="noopener">▶ PDF Aç<small>Yazdırmak için</small></a><a class="i" href="matbu/'+e[0]+'.docx" download>⬇ Word İndir<small>Düzenlemek için</small></a></div></div>';});show(x+'</div>','Tüm Dersler','',d,'Matbu Evraklar');styl(d);window.scrollTo(0,0);return;}
  if(d.id==='lgs'){show('<div class="wide"><div class="tx"><div class="et">📚 Soru Kitapçığı</div><h4>LGS DKAB Soruları (Ünite ve Kazanıma Göre)</h4></div>'+bt('lgs-dkab-sorulari.pdf','Soruları Aç')+'</div>','Tüm Dersler','',d,'LGS Din Kültürü Soruları');styl(d);window.scrollTo(0,0);return;}
  var s=h[1];if(s!=null&&d.id!=='tdb')s=parseInt(s,10);
  if(s==null||d.s.indexOf(s)<0){var x='<div class="gr">';d.s.forEach(function(v){var n=d.id==='tdb'?'TDB '+String(v).replace('-eski',''):v;
